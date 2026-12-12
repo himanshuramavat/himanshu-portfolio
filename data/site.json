@@ -1,0 +1,43 @@
+{
+  "name": "Himanshu Ramavat",
+  "hero": {
+    "greeting": "Hi, I'm Himanshu Ramavat",
+    "headline": "PHP Developer building reliable web systems & AI tools.",
+    "tagline": "4+ years of experience in Laravel, Symfony, TYPO3, REST APIs, and AI integrations including MCP servers.",
+    "cvUrl": "/Himanshu-Ramavat-CV.pdf",
+    "cvLabel": "Download CV",
+    "contactLabel": "Get in touch"
+  },
+  "nav": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "About",
+      "href": "/about"
+    },
+    {
+      "label": "Experience",
+      "href": "/experience"
+    },
+    {
+      "label": "Work",
+      "href": "/projects"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact"
+    }
+  ],
+  "contact": {
+    "heading": "Get in touch",
+    "subtitle": "Open to Laravel & PHP backend roles, TYPO3 architecture, and AI integration projects.",
+    "email": "himanshuramavat07@gmail.com",
+    "phone": "+91 91046 21156",
+    "location": "Bhavnagar, Gujarat, India"
+  },
+  "footer": {
+    "heading": "Connect"
+  }
+}

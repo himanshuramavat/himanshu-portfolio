@@ -1,0 +1,53 @@
+{
+  "heading": "Awards & Certifications",
+  "awards": [
+    {
+      "title": "August Performer of the Month",
+      "date": "2026",
+      "issuer": "NITSAN: TYPO3 Agency",
+      "type": "Award"
+    },
+    {
+      "title": "Shining Star of the Year",
+      "date": "2024",
+      "issuer": "NITSAN: TYPO3 Agency",
+      "type": "Award"
+    },
+    {
+      "title": "NITSAN Coding Carnival Ninja",
+      "date": "2024",
+      "issuer": "NITSAN: TYPO3 Agency",
+      "type": "Award"
+    },
+    {
+      "title": "Employee of the Month",
+      "date": "February 2024",
+      "issuer": "NITSAN: TYPO3 Agency",
+      "type": "Award",
+      "image": "/awards/employee-of-the-month.png"
+    },
+    {
+      "title": "Brilliant Beginner",
+      "date": "December 2023",
+      "issuer": "NITSAN: TYPO3 Agency",
+      "type": "Award"
+    }
+  ],
+  "certifications": [
+    {
+      "title": "Claude Code in Action",
+      "date": "July 2026",
+      "issuer": "Anthropic"
+    },
+    {
+      "title": "DevOps",
+      "date": "June 2024",
+      "issuer": "Great Learning"
+    },
+    {
+      "title": "PHP and MySQL basics",
+      "date": "",
+      "issuer": "Great Learning"
+    }
+  ]
+}

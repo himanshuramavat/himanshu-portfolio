@@ -1,0 +1,111 @@
+{
+  "heading": "Selected Work",
+  "subtitle": "TYPO3 AI products, MCP tooling, open-source packages, CI pipelines, and Laravel applications.",
+  "categories": [
+    "All",
+    "AI & MCP",
+    "TYPO3",
+    "Laravel",
+    "Open Source",
+    "DevOps & CI"
+  ],
+  "badgeLabels": {
+    "AI & MCP": "AI & MCP",
+    "TYPO3": "TYPO3",
+    "Laravel": "Laravel",
+    "Open Source": "Open Source",
+    "DevOps & CI": "DevOps & CI"
+  },
+  "items": [
+    {
+      "slug": "ai-foundation-mcp",
+      "title": "AI Foundation & MCP Server",
+      "featured": true,
+      "categories": ["AI & MCP", "TYPO3", "Open Source"],
+      "description": "Created the open-source foundation powering T3Planet AI extensions—centralizing AI providers, prompts, permissions, costs, and logs—with a built-in MCP server offering 100+ tools for AI agents inside TYPO3.",
+      "tags": ["TYPO3", "PHP", "Symfony AI", "MCP"],
+      "links": {}
+    },
+    {
+      "slug": "t3planet-ai-t3ai",
+      "title": "T3Planet AI Product Line (T3AI)",
+      "featured": true,
+      "categories": ["AI & MCP", "TYPO3"],
+      "description": "Main developer of the T3Planet AI extensions for TYPO3, including T3AI for writing, SEO, image generation, and page translation alongside chatbot, search, accessibility, localization, and extension building.",
+      "tags": ["TYPO3", "PHP", "OpenAI", "Claude", "Gemini", "SSE"],
+      "links": {
+        "live": "https://t3planet.de/en/t3ai-typo3-extension",
+        "ter": "https://extensions.typo3.org/extension/ns_t3ai"
+      }
+    },
+    {
+      "slug": "t3-datatable",
+      "title": "T3 DataTable",
+      "featured": true,
+      "categories": ["TYPO3", "Open Source"],
+      "description": "Created a reusable server-side data grid for TYPO3 backend modules with search, sorting, pagination, and AJAX endpoints. Published to Packagist and the TYPO3 Extension Repository.",
+      "tags": ["TYPO3", "PHP", "JavaScript", "AJAX"],
+      "links": {
+        "github": "https://github.com/himanshuramavat/t3_datatable",
+        "packagist": "https://packagist.org/packages/hrr/t3-datatable",
+        "ter": "https://extensions.typo3.org/extension/t3_datatable"
+      }
+    },
+    {
+      "slug": "t3-toon",
+      "title": "T3 TOON",
+      "featured": false,
+      "categories": ["AI & MCP", "TYPO3", "Open Source"],
+      "description": "Co-created a TYPO3 implementation of the TOON data format for passing structured CMS data to LLMs more compactly.",
+      "tags": ["TYPO3", "PHP", "LLM"],
+      "links": {}
+    },
+    {
+      "slug": "php-ci",
+      "title": "php-ci",
+      "featured": false,
+      "categories": ["DevOps & CI", "Open Source"],
+      "description": "Built a Docker image with Composer and CI tooling for consistent PHP pipelines across GitHub Actions and GitLab CI.",
+      "tags": ["Docker", "PHP", "Composer", "GitHub Actions", "GitLab CI"],
+      "links": {}
+    },
+    {
+      "slug": "ai-project-onboarding",
+      "title": "AI Project Onboarding",
+      "featured": false,
+      "categories": ["AI & MCP", "Open Source"],
+      "description": "Created a tool-agnostic workflow that helps AI coding agents understand project architecture and conventions before making changes.",
+      "tags": ["AI Agents", "Workflow", "Tooling"],
+      "links": {}
+    },
+    {
+      "slug": "typo3-core",
+      "title": "TYPO3 Core Contributions",
+      "featured": false,
+      "categories": ["TYPO3", "Open Source"],
+      "description": "Contributor to TYPO3 Core alongside 20+ real-world TYPO3 upgrade and migration deliveries from small websites to large-scale platforms.",
+      "tags": ["TYPO3", "PHP", "Open Source"],
+      "links": {
+        "live": "https://typo3.org"
+      }
+    },
+    {
+      "slug": "car-shop",
+      "title": "Car Shop",
+      "featured": false,
+      "categories": ["Laravel"],
+      "description": "A car marketplace built with Laravel 11 and Blade featuring car listing management, search, and signup/login authentication flows.",
+      "tags": ["Laravel 11", "PHP", "Blade", "MySQL"],
+      "links": {}
+    },
+    {
+      "slug": "laravel-crud",
+      "title": "Laravel CRUD",
+      "featured": false,
+      "categories": ["Laravel"],
+      "description": "A clean Laravel 11 application to create, list, edit, and delete products following MVC conventions.",
+      "tags": ["Laravel 11", "PHP", "MVC", "MySQL"],
+      "links": {}
+    }
+  ]
+}

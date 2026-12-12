@@ -1,0 +1,39 @@
+{
+  "heading": "About me",
+  "subtitle": "Backend engineering, TYPO3 & Laravel architecture, and practical AI integrations.",
+  "paragraphs": [
+    "I'm Himanshu Ramavat, a PHP developer with 4+ years of professional experience building MVC applications, custom extensions, backend modules, and API integrations.",
+    "At NITSAN, I created AI Foundation for TYPO3—an open-source base with a built-in 100+ tool MCP server—and serve as the main developer of the T3Planet AI product line, connecting OpenAI, Claude, and Gemini APIs via Symfony AI provider bridges.",
+    "I have also delivered more than 20 TYPO3 upgrade and migration projects ranging from small websites to large-scale platforms, and I actively build personal applications in Laravel."
+  ],
+  "bold": [
+    "Himanshu Ramavat",
+    "4+ years of professional experience",
+    "AI Foundation for TYPO3",
+    "100+ tool MCP server",
+    "T3Planet AI product line",
+    "20 TYPO3 upgrade and migration projects",
+    "Laravel"
+  ],
+  "stats": [
+    {
+      "value": "4+ Years",
+      "label": "PHP & Backend Experience"
+    },
+    {
+      "value": "20+ Upgrades",
+      "label": "Small to Enterprise TYPO3"
+    },
+    {
+      "value": "100+ Tools",
+      "label": "Built-in TYPO3 MCP Server"
+    }
+  ],
+  "education": {
+    "institution": "Gyanmanjari Institute Of Technology - GTU",
+    "degree": "B.E. Information Technology",
+    "years": "2019 – 2023",
+    "grade": "CGPA – 8.35"
+  },
+  "languages": ["English", "Hindi", "Gujarati"]
+}

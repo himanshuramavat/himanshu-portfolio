@@ -1,0 +1,42 @@
+{
+  "heading": "Experience",
+  "subtitle": "Professional roles, backend systems, and engineering milestones.",
+  "companies": [
+    {
+      "company": "NITSAN: TYPO3 Agency",
+      "url": "https://nitsantech.de/",
+      "type": "Full-time",
+      "location": "Bhavnagar, Gujarat, India",
+      "period": "Aug 2022 – Present",
+      "positions": [
+        {
+          "role": "TYPO3 Developer",
+          "start": "Sep 2023",
+          "end": "Present",
+          "highlights": [
+            "AI Products: Main developer of the T3Planet AI extensions for TYPO3 covering content assistance, chatbot, search, accessibility, localization, and extension building.",
+            "AI Foundation: Created the open-source base these extensions run on, centralizing AI providers, prompts, permissions, costs, and logs.",
+            "MCP Server: Built an integrated MCP server offering 100+ tools so AI agents like Claude can work inside TYPO3 within backend permissions.",
+            "AI Assistant (T3AI): Lead development on T3AI for writing, SEO, image generation, and page translation inside the TYPO3 backend.",
+            "API Integrations: Connected OpenAI, Claude, and Gemini APIs using Symfony AI provider bridges and streaming responses.",
+            "Upgrades: Delivered 20+ TYPO3 upgrade and migration projects ranging from small websites to large-scale platforms."
+          ]
+        },
+        {
+          "role": "Junior TYPO3 Developer",
+          "start": "Jan 2023",
+          "end": "Sep 2023",
+          "highlights": []
+        },
+        {
+          "role": "PHP Developer (Intern)",
+          "start": "Aug 2022",
+          "end": "Jan 2023",
+          "highlights": [
+            "Developed and maintained PHP MVC applications and TYPO3 websites with Fluid templates."
+          ]
+        }
+      ]
+    }
+  ]
+}

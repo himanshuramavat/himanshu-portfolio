@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Engineering Lead (Sample)",
+    "position": "Replace with your LinkedIn recommendation in data/testimonials.json",
+    "url": "https://www.linkedin.com/in/himanshu-ramavat/",
+    "content": "Sample placeholder: Replace this card with a real recommendation copied from your LinkedIn profile. Having 6 to 9 entries keeps all three vertical marquee columns balanced and scrolling smoothly."
+  },
+  {
+    "name": "Backend Teammate (Sample)",
+    "position": "Replace with your LinkedIn recommendation in data/testimonials.json",
+    "url": "https://www.linkedin.com/in/himanshu-ramavat/",
+    "content": "Sample placeholder: Highlighting collaboration on PHP, Laravel, TYPO3 extensions, AI integrations, or upgrade deliveries. Hovering over any column pauses the marquee animation so visitors can read comfortably."
+  },
+  {
+    "name": "QA Engineer (Sample)",
+    "position": "Replace with your LinkedIn recommendation in data/testimonials.json",
+    "url": "https://www.linkedin.com/in/himanshu-ramavat/",
+    "content": "Sample placeholder: You can add as many recommendations as you like in data/testimonials.json using the fields name, position, url, and content."
+  },
+  {
+    "name": "Project Manager (Sample)",
+    "position": "Replace with your LinkedIn recommendation in data/testimonials.json",
+    "url": "https://www.linkedin.com/in/himanshu-ramavat/",
+    "content": "Sample placeholder: Each card links the author's name to their LinkedIn profile URL when provided, and automatically adapts between light and dark warm editorial themes."
+  },
+  {
+    "name": "Frontend Developer (Sample)",
+    "position": "Replace with your LinkedIn recommendation in data/testimonials.json",
+    "url": "https://www.linkedin.com/in/himanshu-ramavat/",
+    "content": "Sample placeholder: Columns automatically adjust from 3 columns on desktop to 2 on tablet and 1 on mobile, while respecting prefers-reduced-motion."
+  },
+  {
+    "name": "Client / Collaborator (Sample)",
+    "position": "Replace with your LinkedIn recommendation in data/testimonials.json",
+    "url": "https://www.linkedin.com/in/himanshu-ramavat/",
+    "content": "Sample placeholder: Replace these sample entries with your actual LinkedIn recommendations whenever ready."
+  }
+]

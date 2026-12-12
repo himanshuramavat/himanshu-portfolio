@@ -1,0 +1,29 @@
+{
+  "heading": "Technical Summary",
+  "groups": [
+    {
+      "title": "Backend",
+      "items": ["PHP", "Laravel", "Symfony", "REST APIs", "MVC", "OOP", "Composer", "TYPO3"]
+    },
+    {
+      "title": "AI & Integrations",
+      "items": ["OpenAI", "Claude", "Gemini", "Mistral", "Ollama", "Symfony AI", "MCP", "SSE Streaming"]
+    },
+    {
+      "title": "Frontend",
+      "items": ["JavaScript", "React", "HTML", "CSS", "Blade", "Fluid", "TypoScript"]
+    },
+    {
+      "title": "Databases",
+      "items": ["MySQL", "MariaDB"]
+    },
+    {
+      "title": "DevOps & CI",
+      "items": ["Docker", "DDEV", "Nginx", "PHP-FPM", "GitHub Actions", "GitLab CI", "Linux"]
+    },
+    {
+      "title": "Version Control",
+      "items": ["Git", "GitHub", "GitLab", "Bitbucket"]
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+'use client'
+import React, { useState } from 'react'
+import { motion } from 'motion/react'
+import { FiArrowRight } from 'react-icons/fi'
+import site from '@/data/site.json'
+
+const Contact = () => {
+  const [result, setResult] = useState('')
+  const [sending, setSending] = useState(false)
+  const [cooldown, setCooldown] = useState(false)
+
+  const onSubmit = async (event) => {
+    event.preventDefault()
+    if (sending || cooldown) return
+
+    const form = event.target
+    const formData = new FormData(form)
+    if (formData.get('botcheck')) return
+
+    setSending(true)
+    setResult('Sending....')
+    formData.append('access_key', process.env.NEXT_PUBLIC_W3FORMS_ACCESS_KEY)
+
+    try {
+      const response = await fetch('https://api.w3forms.com/submit', {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: formData,
+      })
+      await response.json()
+
+      if (response.ok) {
+        setResult('Thanks! Your message has been sent.')
+        form.reset()
+        setCooldown(true)
+        setTimeout(() => setCooldown(false), 30000)
+      } else {
+        setResult(`Something went wrong. You can email me directly at ${site.contact.email}.`)
+      }
+    } catch {
+      setResult(`Something went wrong. You can email me directly at ${site.contact.email}.`)
+    } finally {
+      setSending(false)
+    }
+  }
+
+  return (
+    <section id="contact" className="w-full max-w-5xl mx-auto px-6 py-10 sm:py-14 scroll-mt-20">
+      <motion.div
+        initial={{ y: 10, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.4 }}
+      >
+        <h1 className="font-serif text-4xl sm:text-5xl tracking-tight text-ink dark:text-[#F3F2EE]">
+          {site.contact.heading}
+        </h1>
+        <p className="text-base text-stoneMuted dark:text-[#A8A29E] max-w-xl mt-2">
+          {site.contact.subtitle}
+        </p>
+      </motion.div>
+
+      <div className="grid md:grid-cols-[260px_1fr] gap-10 mt-10 items-start">
+        {/* Left: Direct contact info */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0.08 }}
+          className="divide-y divide-hairline dark:divide-[#262624] border-y border-hairline dark:border-[#262624] text-sm"
+        >
+          <div className="py-3.5">
+            <p className="text-[11px] uppercase tracking-wider text-stoneMuted dark:text-[#A8A29E]">Email</p>
+            <a
+              href={`mailto:${site.contact.email}`}
+              className="mt-1 inline-block text-ink dark:text-[#F3F2EE] underline underline-offset-4 decoration-hairline hover:decoration-slateAccent"
+            >
+              {site.contact.email}
+            </a>
+          </div>
+
+          <div className="py-3.5">
+            <p className="text-[11px] uppercase tracking-wider text-stoneMuted dark:text-[#A8A29E]">Phone</p>
+            <a
+              href={`tel:${site.contact.phone.replace(/\s+/g, '')}`}
+              className="mt-1 inline-block text-ink dark:text-[#F3F2EE]"
+            >
+              {site.contact.phone}
+            </a>
+          </div>
+
+          <div className="py-3.5">
+            <p className="text-[11px] uppercase tracking-wider text-stoneMuted dark:text-[#A8A29E]">LinkedIn</p>
+            <a
+              href={process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN || 'https://www.linkedin.com/in/himanshu-ramavat'}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-1 inline-block text-ink dark:text-[#F3F2EE] underline underline-offset-4 decoration-hairline hover:decoration-slateAccent"
+            >
+              linkedin.com/in/himanshu-ramavat
+            </a>
+          </div>
+
+          <div className="py-3.5">
+            <p className="text-[11px] uppercase tracking-wider text-stoneMuted dark:text-[#A8A29E]">GitHub</p>
+            <a
+              href={process.env.NEXT_PUBLIC_SOCIAL_GITHUB || 'https://github.com/himanshuramavat'}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-1 inline-block text-ink dark:text-[#F3F2EE] underline underline-offset-4 decoration-hairline hover:decoration-slateAccent"
+            >
+              github.com/himanshuramavat
+            </a>
+          </div>
+
+          <div className="py-3.5">
+            <p className="text-[11px] uppercase tracking-wider text-stoneMuted dark:text-[#A8A29E]">Location</p>
+            <p className="mt-1 text-ink dark:text-[#F3F2EE]">{site.contact.location}</p>
+          </div>
+        </motion.div>
+
+        {/* Right: Contact form */}
+        <motion.form
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0.12 }}
+          onSubmit={onSubmit}
+          className="w-full p-6 rounded-2xl border border-hairline dark:border-[#262624] bg-white/60 dark:bg-darkHover"
+        >
+          <input type="text" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+
+          <div className="flex flex-col gap-4 mb-5">
+            <div className="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label htmlFor="contact-name" className="block text-xs font-medium text-ink dark:text-[#F3F2EE] mb-1.5">
+                  Name
+                </label>
+                <input
+                  id="contact-name"
+                  type="text"
+                  placeholder="Your name"
+                  required
+                  name="name"
+                  className="w-full p-3 text-sm outline-none border border-hairline dark:border-[#262624] rounded-lg bg-paper dark:bg-darkTheme text-ink dark:text-[#F3F2EE] placeholder:text-stoneMuted/70 focus:border-slateAccent dark:focus:border-[#6C8EBA] transition-colors"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="contact-email" className="block text-xs font-medium text-ink dark:text-[#F3F2EE] mb-1.5">
+                  Email
+                </label>
+                <input
+                  id="contact-email"
+                  type="email"
+                  placeholder="you@company.com"
+                  required
+                  name="email"
+                  className="w-full p-3 text-sm outline-none border border-hairline dark:border-[#262624] rounded-lg bg-paper dark:bg-darkTheme text-ink dark:text-[#F3F2EE] placeholder:text-stoneMuted/70 focus:border-slateAccent dark:focus:border-[#6C8EBA] transition-colors"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label htmlFor="contact-message" className="block text-xs font-medium text-ink dark:text-[#F3F2EE] mb-1.5">
+                Message
+              </label>
+              <textarea
+                id="contact-message"
+                rows="5"
+                placeholder="Tell me about your Laravel, TYPO3, or backend project..."
+                required
+                name="message"
+                className="w-full p-3 text-sm outline-none border border-hairline dark:border-[#262624] rounded-lg bg-paper dark:bg-darkTheme text-ink dark:text-[#F3F2EE] placeholder:text-stoneMuted/70 focus:border-slateAccent dark:focus:border-[#6C8EBA] transition-colors resize-y"
+              ></textarea>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            disabled={sending || cooldown}
+            className="py-2.5 px-6 w-max flex items-center justify-center gap-2 text-sm font-medium bg-ink text-paper rounded-lg hover:bg-ink/90 dark:bg-[#F3F2EE] dark:text-darkTheme dark:hover:bg-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {sending ? 'Sending...' : cooldown ? 'Sent ✓' : 'Send message'} <FiArrowRight className="w-4 h-4" />
+          </button>
+
+          {result && <p className="mt-4 text-sm text-stoneMuted dark:text-[#D6D3CD]">{result}</p>}
+        </motion.form>
+      </div>
+    </section>
+  )
+}
+
+export default Contact
