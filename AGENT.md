@@ -31,3 +31,18 @@
   - Configured for Netlify deployment via `netlify.toml` (`NODE_VERSION = "22"`, `npm run build`).
   - Optional `NEXT_PUBLIC_SOCIAL_*` overrides and `NEXT_PUBLIC_GA_ID`.
 - **Testimonials (`data/testimonials.json`):** Populated with 6 sample placeholder cards for the 3-column infinite vertical marquee (`components/Testimonials.jsx`). Replace them with real LinkedIn recommendations (`name`, `position`, `url`, `content`).
+
+---
+
+## 4. Assets, Deployment & Repository
+- **GitHub Repository:** `git@github.com:himanshuramavat/himanshu-portfolio.git` (default branch `master`).
+- **Deployment Target:** Netlify via `netlify.toml` (`command = "npm run build"`, `publish = ".next"`, `NODE_VERSION = "22"`) for production domain `https://himanshuramavat.in`.
+- **Documentation:** `README.md` covers local setup, environment variables, `data/*.json` content editing, and Netlify + custom domain setup.
+- **Active Assets:** `assets/headshot.jpg`, `public/Himanshu-Ramavat-CV.pdf`, `public/og.jpg` (`1200×630` OpenGraph card), `public/awards/employee-of-the-month.png`, and custom `"HR"` monogram icons (`app/icon.png`, `app/apple-icon.png`, `app/favicon.ico`). Unused legacy template assets and `lottie-web` have been removed.
+
+---
+
+## 5. Verification Status
+- **ESLint (`npm run lint`):** Passed with **0 errors** (2 pre-existing `import/no-anonymous-default-export` warnings in `eslint.config.mjs` and `tailwind.config.mjs`).
+- **Production Build (`npm run build`, Node `v22.23.2`):** Passed cleanly, generating all 12 static routes (`/`, `/about`, `/experience`, `/projects`, `/contact`, `/_not-found`, `/robots.txt`, `/sitemap.xml`, icons).
+- **Lighthouse & Performance (Chrome DevTools, production server):** Scored **100** across Accessibility, Best Practices, SEO, and Agentic Browsing on `/`, `/about`, `/experience`, `/projects`, and `/contact`, with `/` LCP at `1,732 ms` (`CLS: 0.03`) and 0 console errors/warnings. *(Note: Lighthouse & LCP ran before the final `SITE_URL` default update in `app/layout.js`, `app/robots.js`, `app/sitemap.js`, while `npm run lint` and `npm run build` passed after that update.)*
