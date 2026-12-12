@@ -6,6 +6,7 @@ import { FaBars, FaTimes } from 'react-icons/fa'
 import { FiMoon, FiSun } from 'react-icons/fi'
 import { useTheme } from './theme-context'
 import site from '@/data/site.json'
+import { trackContactClick } from '@/lib/analytics'
 
 const navLinks = site.nav
 
@@ -54,6 +55,11 @@ const Navbar = () => {
               <li key={href}>
                 <Link
                   href={href}
+                  onClick={() => {
+                    if (href === '/contact') {
+                      trackContactClick({ contactType: 'navigation', sourcePage: pathname })
+                    }
+                  }}
                   className={`py-2 px-1 inline-block transition-colors ${
                     isActive(href)
                       ? 'text-ink dark:text-[#F3F2EE] font-medium border-b-[1.5px] border-slateAccent dark:border-[#6C8EBA]'
@@ -111,7 +117,12 @@ const Navbar = () => {
                   ? 'font-medium text-ink dark:text-[#F3F2EE] underline underline-offset-4 decoration-slateAccent'
                   : 'text-stoneMuted dark:text-[#A8A29E]'
               }`}
-              onClick={closeMenu}
+              onClick={() => {
+                if (href === '/contact') {
+                  trackContactClick({ contactType: 'navigation', sourcePage: pathname })
+                }
+                closeMenu()
+              }}
               href={href}
             >
               {label}

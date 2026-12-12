@@ -1,8 +1,12 @@
 'use client'
 import React, { useEffect, useState } from 'react'
+import { usePathname } from 'next/navigation'
 import { motion } from 'motion/react'
 import { FaQuoteLeft } from 'react-icons/fa'
 import testimonials from '@/data/testimonials.json'
+import { trackLinkedinClick } from '@/lib/analytics'
+
+const LINKEDIN_URL = process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN || 'https://www.linkedin.com/in/himanshu-ramavat'
 
 // Testimonial content is managed in /data/testimonials.json (fields: name,
 // position, url, content).
@@ -17,7 +21,7 @@ const COLUMNS_XS = 1
 // Seconds of travel per card. Higher = slower scroll.
 const SECONDS_PER_CARD = 9
 
-const Card = ({ t, isDuplicate = false }) => (
+const Card = ({ t, isDuplicate = false, sourcePage }) => (
   // mb-4 must be on EVERY card (no space-y / gap) so both halves of the
   // duplicated track are exactly the same height — see globals.css.
   <div className="mb-4 rounded-2xl border border-hairline dark:border-[#262624] border-l-2 border-l-slateAccent dark:border-l-[#6C8EBA] bg-white/60 dark:bg-darkHover p-6 transition-colors duration-200 hover:border-stoneMuted/50 dark:hover:border-[#3A3A36]">
@@ -29,6 +33,7 @@ const Card = ({ t, isDuplicate = false }) => (
             target="_blank"
             rel="noopener noreferrer"
             tabIndex={isDuplicate ? -1 : undefined}
+            onClick={() => trackLinkedinClick({ linkUrl: t.url, sourcePage })}
             className="font-medium text-ink dark:text-[#F3F2EE] leading-snug hover:underline underline-offset-4"
           >
             {t.name}
@@ -48,19 +53,19 @@ const Card = ({ t, isDuplicate = false }) => (
   </div>
 )
 
-const MarqueeColumn = ({ items, index }) => {
+const MarqueeColumn = ({ items, index, sourcePage }) => {
   const duration = items.length * SECONDS_PER_CARD + index * 3
 
   return (
     <div className="marquee-col relative h-full overflow-hidden">
       <div className="marquee-track" style={{ '--marquee-duration': `${duration}s` }}>
         {items.map((t, i) => (
-          <Card key={`a-${i}`} t={t} />
+          <Card key={`a-${i}`} t={t} sourcePage={sourcePage} />
         ))}
         {/* Duplicate copy: hidden from assistive tech and skipped in tab order. */}
         {items.map((t, i) => (
           <div key={`b-${i}`} aria-hidden="true">
-            <Card t={t} isDuplicate />
+            <Card t={t} isDuplicate sourcePage={sourcePage} />
           </div>
         ))}
       </div>
@@ -91,6 +96,7 @@ const useColumnCount = () => {
 }
 
 const Testimonials = () => {
+  const pathname = usePathname()
   const columnCount = useColumnCount()
 
   if (!testimonials || testimonials.length === 0) return null
@@ -111,9 +117,10 @@ const Testimonials = () => {
         <p className="text-xs text-stoneMuted dark:text-[#A8A29E] mt-2">
           These are taken from my LinkedIn recommendations. You can verify them on my{' '}
           <a
-            href={process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN || 'https://www.linkedin.com/in/himanshu-ramavat'}
+            href={LINKEDIN_URL}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackLinkedinClick({ linkUrl: LINKEDIN_URL, sourcePage: pathname })}
             className="underline underline-offset-2 hover:text-ink dark:hover:text-[#F3F2EE]"
           >
             LinkedIn profile
@@ -127,7 +134,7 @@ const Testimonials = () => {
           style={{ gridTemplateColumns: `repeat(${columns.length}, minmax(0, 1fr))` }}
         >
           {columns.map((items, i) => (
-            <MarqueeColumn key={i} items={items} index={i} />
+            <MarqueeColumn key={i} items={items} index={i} sourcePage={pathname} />
           ))}
         </div>
       </div>

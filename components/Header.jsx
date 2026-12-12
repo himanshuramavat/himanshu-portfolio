@@ -7,6 +7,7 @@ import { motion } from 'motion/react'
 import { FiArrowRight, FiDownload } from 'react-icons/fi'
 import site from '@/data/site.json'
 import work from '@/data/work.json'
+import { trackContactClick, trackCvDownload, trackProjectView } from '@/lib/analytics'
 
 const featuredWork = work.items.filter((item) => item.featured).slice(0, 3)
 
@@ -54,6 +55,7 @@ const Header = () => {
           >
             <Link
               href="/contact"
+              onClick={() => trackContactClick({ contactType: 'cta', sourcePage: '/' })}
               className="px-6 py-2.5 rounded-lg text-sm font-medium bg-ink text-paper hover:bg-ink/90 dark:bg-[#F3F2EE] dark:text-darkTheme dark:hover:bg-white inline-flex items-center gap-2 transition-colors"
             >
               {hero.contactLabel} <FiArrowRight className="w-4 h-4" />
@@ -62,6 +64,13 @@ const Header = () => {
             <a
               href={hero.cvUrl}
               download
+              onClick={() =>
+                trackCvDownload({
+                  fileName: hero.cvUrl.split('/').pop(),
+                  fileType: 'pdf',
+                  sourcePage: '/',
+                })
+              }
               className="px-6 py-2.5 rounded-lg text-sm font-medium border border-hairline dark:border-[#262624] text-ink dark:text-[#F3F2EE] hover:border-stoneMuted dark:hover:border-[#57534E] inline-flex items-center gap-2 transition-colors"
             >
               {hero.cvLabel} <FiDownload className="w-4 h-4" />
@@ -104,7 +113,15 @@ const Header = () => {
           {featuredWork.map((item) => (
             <Link
               key={item.slug}
-              href="/projects"
+              href={`/projects?project=${encodeURIComponent(item.slug)}`}
+              onClick={() =>
+                trackProjectView({
+                  projectName: item.title,
+                  projectCategory: item.categories?.[0],
+                  engagementType: 'featured_card',
+                  sourcePage: '/',
+                })
+              }
               className="group py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 transition-colors hover:bg-lightHover/50 dark:hover:bg-darkHover/60 px-2 -mx-2 rounded-lg"
             >
               <div className="min-w-0">

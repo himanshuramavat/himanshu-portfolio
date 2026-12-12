@@ -1,10 +1,24 @@
 'use client'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
 import { workData, CATEGORIES, BADGE_LABELS, LINK_META, WORK_HEADING, WORK_SUBTITLE } from './work-data'
+import { trackGithubClick, trackProjectView } from '@/lib/analytics'
 
 const Work = () => {
   const [active, setActive] = useState('All')
+  const [highlightedSlug, setHighlightedSlug] = useState('')
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const slug = params.get('project')
+    if (!slug) return
+
+    const frame = requestAnimationFrame(() => {
+      setHighlightedSlug(slug)
+      document.getElementById(slug)?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [])
 
   const filtered =
     active === 'All' ? workData : workData.filter((w) => w.categories?.includes(active))
@@ -48,12 +62,17 @@ const Work = () => {
           {filtered.map((project) => (
             <motion.article
               key={project.title}
+              id={project.slug}
               layout
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 10 }}
               transition={{ duration: 0.25 }}
-              className="flex flex-col justify-between p-6 rounded-2xl border border-hairline dark:border-[#262624] bg-white/60 dark:bg-darkHover transition-colors hover:border-stoneMuted/50 dark:hover:border-[#3A3A36]"
+              className={`flex flex-col justify-between p-6 rounded-2xl border bg-white/60 dark:bg-darkHover transition-colors ${
+                highlightedSlug === project.slug
+                  ? 'border-slateAccent dark:border-[#6C8EBA]'
+                  : 'border-hairline dark:border-[#262624] hover:border-stoneMuted/50 dark:hover:border-[#3A3A36]'
+              }`}
             >
               <div>
                 <div className="flex items-start justify-between gap-3">
@@ -79,6 +98,22 @@ const Work = () => {
                           rel="noopener noreferrer"
                           aria-label={label}
                           title={label}
+                          onClick={() => {
+                            if (key === 'github') {
+                              trackGithubClick({
+                                linkUrl: project.links[key],
+                                linkType: 'repository',
+                                sourcePage: '/projects',
+                              })
+                            } else {
+                              trackProjectView({
+                                projectName: project.title,
+                                projectCategory: project.categories?.[0],
+                                engagementType: 'project_link',
+                                sourcePage: '/projects',
+                              })
+                            }
+                          }}
                           className="p-1.5 -m-1.5 hover:text-ink dark:hover:text-[#F3F2EE] transition-colors"
                         >
                           <Icon aria-hidden="true" />

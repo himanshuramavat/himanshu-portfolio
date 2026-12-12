@@ -3,6 +3,10 @@ import React, { useState } from 'react'
 import { motion } from 'motion/react'
 import { FiArrowRight } from 'react-icons/fi'
 import site from '@/data/site.json'
+import { trackContactClick, trackGithubClick, trackLinkedinClick } from '@/lib/analytics'
+
+const LINKEDIN_URL = process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN || 'https://www.linkedin.com/in/himanshu-ramavat'
+const GITHUB_URL = process.env.NEXT_PUBLIC_SOCIAL_GITHUB || 'https://github.com/himanshuramavat'
 
 const Contact = () => {
   const [result, setResult] = useState('')
@@ -30,6 +34,7 @@ const Contact = () => {
       await response.json()
 
       if (response.ok) {
+        trackContactClick({ contactType: 'form', sourcePage: '/contact' })
         setResult('Thanks! Your message has been sent.')
         form.reset()
         setCooldown(true)
@@ -71,6 +76,7 @@ const Contact = () => {
             <p className="text-[11px] uppercase tracking-wider text-stoneMuted dark:text-[#A8A29E]">Email</p>
             <a
               href={`mailto:${site.contact.email}`}
+              onClick={() => trackContactClick({ contactType: 'email', sourcePage: '/contact' })}
               className="mt-1 inline-block text-ink dark:text-[#F3F2EE] underline underline-offset-4 decoration-hairline hover:decoration-slateAccent"
             >
               {site.contact.email}
@@ -81,6 +87,7 @@ const Contact = () => {
             <p className="text-[11px] uppercase tracking-wider text-stoneMuted dark:text-[#A8A29E]">Phone</p>
             <a
               href={`tel:${site.contact.phone.replace(/\s+/g, '')}`}
+              onClick={() => trackContactClick({ contactType: 'phone', sourcePage: '/contact' })}
               className="mt-1 inline-block text-ink dark:text-[#F3F2EE]"
             >
               {site.contact.phone}
@@ -90,9 +97,10 @@ const Contact = () => {
           <div className="py-3.5">
             <p className="text-[11px] uppercase tracking-wider text-stoneMuted dark:text-[#A8A29E]">LinkedIn</p>
             <a
-              href={process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN || 'https://www.linkedin.com/in/himanshu-ramavat'}
+              href={LINKEDIN_URL}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackLinkedinClick({ linkUrl: LINKEDIN_URL, sourcePage: '/contact' })}
               className="mt-1 inline-block text-ink dark:text-[#F3F2EE] underline underline-offset-4 decoration-hairline hover:decoration-slateAccent"
             >
               linkedin.com/in/himanshu-ramavat
@@ -102,9 +110,12 @@ const Contact = () => {
           <div className="py-3.5">
             <p className="text-[11px] uppercase tracking-wider text-stoneMuted dark:text-[#A8A29E]">GitHub</p>
             <a
-              href={process.env.NEXT_PUBLIC_SOCIAL_GITHUB || 'https://github.com/himanshuramavat'}
+              href={GITHUB_URL}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackGithubClick({ linkUrl: GITHUB_URL, linkType: 'profile', sourcePage: '/contact' })
+              }
               className="mt-1 inline-block text-ink dark:text-[#F3F2EE] underline underline-offset-4 decoration-hairline hover:decoration-slateAccent"
             >
               github.com/himanshuramavat

@@ -1,6 +1,8 @@
+'use client'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faLinkedin, faGithub, faXTwitter } from '@fortawesome/free-brands-svg-icons'
 import { FiMail } from 'react-icons/fi'
+import { trackContactClick, trackGithubClick, trackLinkedinClick } from '@/lib/analytics'
 
 // Social links default to Himanshu Ramavat's resume profiles and can be
 // overridden via NEXT_PUBLIC_SOCIAL_* env vars.
@@ -27,8 +29,19 @@ export const socials = [
   },
 ].filter((s) => s.url)
 
+export const trackSocialClick = ({ name, url, sourcePage }) => {
+  if (!url) return
+  if (name === 'GitHub' || url.includes('github.com')) {
+    trackGithubClick({ linkUrl: url, linkType: 'profile', sourcePage })
+  } else if (name === 'LinkedIn' || url.includes('linkedin.com')) {
+    trackLinkedinClick({ linkUrl: url, sourcePage })
+  } else if (name === 'Email' || url.startsWith('mailto:')) {
+    trackContactClick({ contactType: 'email', sourcePage })
+  }
+}
+
 // Simple inline row of minimal circular social icon links.
-export const SocialIcons = ({ className = '' }) => {
+export const SocialIcons = ({ className = '', sourcePage }) => {
   if (socials.length === 0) return null
 
   return (
@@ -41,6 +54,7 @@ export const SocialIcons = ({ className = '' }) => {
           href={url}
           aria-label={name}
           title={name}
+          onClick={() => trackSocialClick({ name, url, sourcePage })}
           className='w-9 h-9 rounded-full border border-hairline dark:border-[#262624] flex items-center justify-center text-stoneMuted dark:text-[#A8A29E] hover:border-ink dark:hover:border-[#F3F2EE] hover:text-ink dark:hover:text-[#F3F2EE] transition-colors'
         >
           {IconComponent ? (
