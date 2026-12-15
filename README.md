@@ -62,14 +62,3 @@ Static assets:
 - `public/og.jpg` — `1200×630` OpenGraph social card
 - `app/icon.png`, `app/apple-icon.png`, `app/favicon.ico` — Site icons
 
-## Deploying to Netlify (`https://himanshuramavat.in`)
-
-This repository includes [netlify.toml](netlify.toml) pre-configured with `NODE_VERSION = "22"` and `npm run build`.
-
-1. Push the repository to GitHub/GitLab.
-2. In **Netlify**, click **Add new site → Import an existing project** and select the repo.
-3. Confirm build settings (auto-detected from `netlify.toml` and Netlify's Next.js runtime):
-   - **Build command:** `npm run build`
-   - **Publish directory:** `.next`
-4. Add your environment variables (at minimum `NEXT_PUBLIC_SITE_URL=https://himanshuramavat.in` and `NEXT_PUBLIC_W3FORMS_ACCESS_KEY`).
-5. Under **Domain management → Production domains**, add `himanshuramavat.in` (and `www.himanshuramavat.in`), update your DNS records at your registrar as instructed by Netlify, and enable automatic HTTPS via Let's Encrypt.
