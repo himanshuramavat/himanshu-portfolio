@@ -24,7 +24,11 @@
       "categories": ["AI & MCP", "TYPO3", "Open Source"],
       "description": "Created the open-source foundation powering T3Planet AI extensions—centralizing AI providers, prompts, permissions, costs, and logs—with a built-in MCP server offering 100+ tools for AI agents inside TYPO3.",
       "tags": ["TYPO3", "PHP", "Symfony AI", "MCP"],
-      "links": {}
+      "links": {
+        "github": "https://github.com/nitsan-technologies/ns_t3af",
+        "packagist": "https://packagist.org/packages/nitsan/ns-t3af",
+        "ter": "https://extensions.typo3.org/extension/ns_t3af"
+      }
     },
     {
       "slug": "t3planet-ai-t3ai",
@@ -34,6 +38,7 @@
       "description": "Main developer of the T3Planet AI extensions for TYPO3, including T3AI for writing, SEO, image generation, and page translation alongside chatbot, search, accessibility, localization, and extension building.",
       "tags": ["TYPO3", "PHP", "OpenAI", "Claude", "Gemini", "SSE"],
       "links": {
+        "github": "https://github.com/nitsan-technologies/ns_t3ai/commits?author=HimanshuRamavat07",
         "live": "https://t3planet.de/en/t3ai-typo3-extension",
         "ter": "https://extensions.typo3.org/extension/ns_t3ai"
       }
@@ -47,6 +52,7 @@
       "tags": ["TYPO3", "PHP", "JavaScript", "AJAX"],
       "links": {
         "github": "https://github.com/himanshuramavat/t3_datatable",
+        "live": "https://docs.typo3.org/p/hrr/t3-datatable/main/en-us/",
         "packagist": "https://packagist.org/packages/hrr/t3-datatable",
         "ter": "https://extensions.typo3.org/extension/t3_datatable"
       }
@@ -58,7 +64,12 @@
       "categories": ["AI & MCP", "TYPO3", "Open Source"],
       "description": "Co-created a TYPO3 implementation of the TOON data format for passing structured CMS data to LLMs more compactly.",
       "tags": ["TYPO3", "PHP", "LLM"],
-      "links": {}
+      "links": {
+        "github": "https://github.com/therohanparmar/t3-toon",
+        "live": "https://docs.typo3.org/p/rrp/t3-toon/main/en-us/",
+        "packagist": "https://packagist.org/packages/rrp/t3-toon",
+        "ter": "https://extensions.typo3.org/extension/rrp_t3toon"
+      }
     },
     {
       "slug": "php-ci",
@@ -67,7 +78,11 @@
       "categories": ["DevOps & CI", "Open Source"],
       "description": "Built a Docker image with Composer and CI tooling for consistent PHP pipelines across GitHub Actions and GitLab CI.",
       "tags": ["Docker", "PHP", "Composer", "GitHub Actions", "GitLab CI"],
-      "links": {}
+      "links": {
+        "github": "https://github.com/himanshuramavat/php-ci",
+        "live": "https://himanshuramavat.github.io/php-ci-docs/",
+        "docker": "https://hub.docker.com/r/himanshuramavat/php-ci"
+      }
     },
     {
       "slug": "ai-project-onboarding",
@@ -76,7 +91,9 @@
       "categories": ["AI & MCP", "Open Source"],
       "description": "Created a tool-agnostic workflow that helps AI coding agents understand project architecture and conventions before making changes.",
       "tags": ["AI Agents", "Workflow", "Tooling"],
-      "links": {}
+      "links": {
+        "github": "https://github.com/himanshuramavat/ai-project-onboarding"
+      }
     },
     {
       "slug": "typo3-core",
@@ -86,6 +103,7 @@
       "description": "Contributor to TYPO3 Core alongside 20+ real-world TYPO3 upgrade and migration deliveries from small websites to large-scale platforms.",
       "tags": ["TYPO3", "PHP", "Open Source"],
       "links": {
+        "github": "https://github.com/TYPO3/typo3/commits?author=HimanshuRamavat07",
         "live": "https://typo3.org"
       }
     },
@@ -96,7 +114,9 @@
       "categories": ["Laravel"],
       "description": "A car marketplace built with Laravel 11 and Blade featuring car listing management, search, and signup/login authentication flows.",
       "tags": ["Laravel 11", "PHP", "Blade", "MySQL"],
-      "links": {}
+      "links": {
+        "github": "https://github.com/himanshuramavat/car-shop"
+      }
     },
     {
       "slug": "laravel-crud",
@@ -105,7 +125,9 @@
       "categories": ["Laravel"],
       "description": "A clean Laravel 11 application to create, list, edit, and delete products following MVC conventions.",
       "tags": ["Laravel 11", "PHP", "MVC", "MySQL"],
-      "links": {}
+      "links": {
+        "github": "https://github.com/himanshuramavat/laravel-crud"
+      }
     }
   ]
 }

@@ -31,7 +31,7 @@
   - `NEXT_PUBLIC_SITE_URL` for production canonical/sitemap/robots URL (defaults to `https://himanshuramavat.in`).
   - Configured for Netlify deployment via `netlify.toml` (`NODE_VERSION = "22"`, `npm run build`).
   - Optional `NEXT_PUBLIC_SOCIAL_*` overrides and `NEXT_PUBLIC_GA_ID`.
-- **Testimonials (`data/testimonials.json`):** Populated with 6 sample placeholder cards for the 3-column infinite vertical marquee (`components/Testimonials.jsx`). Replace them with real LinkedIn recommendations (`name`, `position`, `url`, `content`).
+- **Testimonials (`data/testimonials.json`):** Contains Himanshu's 2 LinkedIn recommendations (Khushi Rupera and Rohan Parmar) rendered in the responsive marquee (`components/Testimonials.jsx`).
 
 ---
 
@@ -48,3 +48,4 @@
 - **Production Build (`npm run build`, Node `v22.23.2`):** Passed cleanly, generating all 12 static routes (`/`, `/about`, `/experience`, `/projects`, `/contact`, `/_not-found`, `/robots.txt`, `/sitemap.xml`, icons).
 - **Lighthouse & Performance (Chrome DevTools, local production build):** Scored **100** across Accessibility, Best Practices, SEO, and Agentic Browsing on `/`, `/about`, `/experience`, `/projects`, and `/contact`, with `/` LCP at `1,732 ms` (`CLS: 0.03`) and 0 console errors/warnings.
 - **Live Production Verification (`https://himanshuramavat.in` on Netlify):** Verified HTTP `200` across `/`, `/about`, `/experience`, `/projects`, `/contact`, `/robots.txt`, `/sitemap.xml`, `/og.jpg`, and `/Himanshu-Ramavat-CV.pdf`, with **100/100/100/100** Lighthouse scores on `/` (52/52 passed) and `/contact` (33/33 passed) and 0 console errors/warnings.
+- **Live GA4 Event Verification (`https://himanshuramavat.in`):** Verified `cv_download`, `github_click` (`profile` & `repository`), `linkedin_click`, `contact_click` (`navigation`), and `project_view` (`featured_card` & `project_link`) firing once per click into `window.dataLayer` and delivering HTTP `204` hits to `google-analytics.com/g/collect` (`G-BVNRZ6CTXR` via `GTM-NKD6ZXJD`) with 0 console errors/warnings. *(Email `mailto:`, phone `tel:`, and contact form `response.ok` triggers verified by code inspection.)*

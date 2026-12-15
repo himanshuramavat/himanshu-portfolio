@@ -16,7 +16,7 @@ const Awards = () => {
       </motion.h2>
 
       {/* Awards */}
-      <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="mt-6 grid sm:grid-cols-2 gap-4">
         {awards.awards.map((item, i) => (
           <motion.div
             key={i}

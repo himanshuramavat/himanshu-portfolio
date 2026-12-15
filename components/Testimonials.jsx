@@ -19,7 +19,7 @@ const COLUMNS_SM = 2
 const COLUMNS_XS = 1
 
 // Seconds of travel per card. Higher = slower scroll.
-const SECONDS_PER_CARD = 9
+const SECONDS_PER_CARD = 12
 
 const Card = ({ t, isDuplicate = false, sourcePage }) => (
   // mb-4 must be on EVERY card (no space-y / gap) so both halves of the
@@ -47,23 +47,26 @@ const Card = ({ t, isDuplicate = false, sourcePage }) => (
       </div>
       <FaQuoteLeft className="text-lg text-slateAccent/35 dark:text-[#6C8EBA]/40 shrink-0 mt-0.5" aria-hidden="true" />
     </div>
-    <p className="mt-4 text-sm text-stoneMuted dark:text-[#D6D3CD] leading-relaxed">
+    <p className="mt-4 text-sm text-stoneMuted dark:text-[#D6D3CD] leading-relaxed whitespace-pre-line">
       {t.content}
     </p>
   </div>
 )
 
 const MarqueeColumn = ({ items, index, sourcePage }) => {
-  const duration = items.length * SECONDS_PER_CARD + index * 3
+  // Repeat single-item columns twice per half so each half exceeds the
+  // viewport height and loops seamlessly without blank gaps.
+  const unit = items.length === 1 ? [...items, ...items] : items
+  const duration = unit.length * SECONDS_PER_CARD + index * 3
 
   return (
     <div className="marquee-col relative h-full overflow-hidden">
       <div className="marquee-track" style={{ '--marquee-duration': `${duration}s` }}>
-        {items.map((t, i) => (
+        {unit.map((t, i) => (
           <Card key={`a-${i}`} t={t} sourcePage={sourcePage} />
         ))}
         {/* Duplicate copy: hidden from assistive tech and skipped in tab order. */}
-        {items.map((t, i) => (
+        {unit.map((t, i) => (
           <div key={`b-${i}`} aria-hidden="true">
             <Card t={t} isDuplicate sourcePage={sourcePage} />
           </div>
@@ -101,7 +104,8 @@ const Testimonials = () => {
 
   if (!testimonials || testimonials.length === 0) return null
 
-  const columns = splitIntoColumns(testimonials, columnCount)
+  const columns = splitIntoColumns(testimonials, Math.min(columnCount, testimonials.length))
+  const compactHeight = testimonials.length <= 2
 
   return (
     <section id="testimonials" className="w-full max-w-5xl mx-auto px-6 py-10 sm:py-14 scroll-mt-20">
@@ -130,7 +134,9 @@ const Testimonials = () => {
 
         {/* Fixed-height viewport + top/bottom fade so cards ease in and out */}
         <div
-          className="mt-8 w-full h-[540px] sm:h-[600px] grid gap-4 [mask-image:linear-gradient(to_bottom,transparent,black_10%,black_90%,transparent)] [-webkit-mask-image:linear-gradient(to_bottom,transparent,black_10%,black_90%,transparent)]"
+          className={`mt-8 w-full ${
+            compactHeight ? 'h-[380px] sm:h-[420px]' : 'h-[540px] sm:h-[600px]'
+          } grid gap-4 [mask-image:linear-gradient(to_bottom,transparent,black_10%,black_90%,transparent)] [-webkit-mask-image:linear-gradient(to_bottom,transparent,black_10%,black_90%,transparent)]`}
           style={{ gridTemplateColumns: `repeat(${columns.length}, minmax(0, 1fr))` }}
         >
           {columns.map((items, i) => (

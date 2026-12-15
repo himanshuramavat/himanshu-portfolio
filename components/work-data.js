@@ -1,5 +1,5 @@
 import { FaGithub, FaExternalLinkAlt, FaEye } from "react-icons/fa";
-import { SiGooglechrome, SiPackagist, SiTypo3 } from "react-icons/si";
+import { SiGooglechrome, SiPackagist, SiTypo3, SiDocker } from "react-icons/si";
 import work from "@/data/work.json";
 
 // Content lives in /data/work.json. This module adds the bits JSON can't hold
@@ -18,5 +18,6 @@ export const LINK_META = {
   chrome: { icon: SiGooglechrome, label: "Chrome Web Store" },
   packagist: { icon: SiPackagist, label: "Packagist" },
   ter: { icon: SiTypo3, label: "TYPO3 TER" },
+  docker: { icon: SiDocker, label: "Docker Hub" },
   preview: { icon: FaEye, label: "Preview" },
 };
