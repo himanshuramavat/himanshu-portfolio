@@ -20,7 +20,7 @@
   - `/projects` — `app/projects/page.js` (`Work` 2-column grid with underline category tabs)
   - `/contact` — `app/contact/page.js` (`Contact` + `Testimonials` marquee)
   - `/404` — `app/404/page.js` (`components/NotFoundView.jsx`, `noindex, nofollow`, canonical `/404`)
-- **Special App Router Files & Proxy:** `proxy.js` (redirects unmatched routes to `/404` via `307`; update `VALID_PATHS` if adding new routes or `public/` files), `app/loading.js`, `app/not-found.js` (`NotFoundView`), `app/error.js`, `app/global-error.js`, `app/robots.js`, `app/sitemap.js`, `app/icon.png`, `app/apple-icon.png`, `app/favicon.ico`.
+- **Special App Router Files & Proxy:** `proxy.js` (redirects unmatched routes to `/404` via `307`; update `VALID_PATHS` if adding new routes or `public/` files), `app/not-found.js` (`NotFoundView`), `app/error.js`, `app/global-error.js`, `app/robots.js`, `app/sitemap.js`, `app/icon.png`, `app/apple-icon.png`, `app/favicon.ico`.
 - **Analytics Helper (`lib/analytics.js`):** Wraps `sendGAEvent` from `@next/third-parties/google` to track `cv_download`, `github_click`, `linkedin_click`, `contact_click`, and `project_view` (SSR-safe, PII-free, no-ops when `NEXT_PUBLIC_GA_ID` is unset).
 
 ---

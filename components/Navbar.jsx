@@ -96,9 +96,9 @@ const Navbar = () => {
       </nav>
 
       {/* Mobile drawer */}
-      <ul
+      <div
         ref={sideMenuRef}
-        className="flex md:hidden flex-col gap-5 py-20 px-8 fixed -right-64 top-0 bottom-0 w-64 z-50 h-screen bg-paper border-l border-hairline dark:bg-darkHover dark:border-[#262624] dark:text-[#F3F2EE] transition duration-500"
+        className="flex md:hidden flex-col py-20 px-8 fixed -right-64 top-0 bottom-0 w-64 z-50 h-screen bg-paper border-l border-hairline dark:bg-darkHover dark:border-[#262624] dark:text-[#F3F2EE] transition duration-500"
       >
         <button
           type="button"
@@ -109,27 +109,29 @@ const Navbar = () => {
           <FaTimes className="text-sm" />
         </button>
 
-        {navLinks.map(({ label, href }) => (
-          <li key={href}>
-            <Link
-              className={`block py-1 text-base ${
-                isActive(href)
-                  ? 'font-medium text-ink dark:text-[#F3F2EE] underline underline-offset-4 decoration-slateAccent'
-                  : 'text-stoneMuted dark:text-[#A8A29E]'
-              }`}
-              onClick={() => {
-                if (href === '/contact') {
-                  trackContactClick({ contactType: 'navigation', sourcePage: pathname })
-                }
-                closeMenu()
-              }}
-              href={href}
-            >
-              {label}
-            </Link>
-          </li>
-        ))}
-      </ul>
+        <ul className="flex flex-col gap-5">
+          {navLinks.map(({ label, href }) => (
+            <li key={href}>
+              <Link
+                className={`block py-1 text-base ${
+                  isActive(href)
+                    ? 'font-medium text-ink dark:text-[#F3F2EE] underline underline-offset-4 decoration-slateAccent'
+                    : 'text-stoneMuted dark:text-[#A8A29E]'
+                }`}
+                onClick={() => {
+                  if (href === '/contact') {
+                    trackContactClick({ contactType: 'navigation', sourcePage: pathname })
+                  }
+                  closeMenu()
+                }}
+                href={href}
+              >
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
     </header>
   )
 }

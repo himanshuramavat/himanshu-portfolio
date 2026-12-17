@@ -13,7 +13,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
   weight: ["400"],
-  style: ["normal", "italic"],
+  style: ["normal"],
   variable: "--font-serif",
 });
 
@@ -128,8 +128,8 @@ export default function RootLayout({ children }) {
         />
         <NextTopLoader color="#3B5B84" height={2} showSpinner={false} />
         <SiteShell>{children}</SiteShell>
+        {gaId && <GoogleAnalytics gaId={gaId} />}
       </body>
-      {gaId && <GoogleAnalytics gaId={gaId} />}
     </html>
   );
 }

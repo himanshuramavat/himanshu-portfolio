@@ -78,21 +78,18 @@ const Header = () => {
           </motion.div>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.97 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5, delay: 0.12 }}
-          className="w-full max-w-[320px] mx-auto md:ml-auto md:mr-0"
-        >
+        <div className="w-full max-w-[280px] sm:max-w-[320px] mx-auto md:ml-auto md:mr-0">
           <div className="aspect-[4/4.4] rounded-2xl overflow-hidden border border-hairline dark:border-[#262624] bg-lightHover dark:bg-darkHover">
             <Image
               src={assets.headshot}
               alt="Himanshu Ramavat"
-              priority
+              preload
+              fetchPriority="high"
+              sizes="(max-width: 639px) 280px, 320px"
               className="w-full h-full object-cover object-top"
             />
           </div>
-        </motion.div>
+        </div>
       </section>
 
       {/* Scannable Selected Work Preview */}
