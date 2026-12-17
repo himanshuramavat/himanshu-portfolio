@@ -39,6 +39,7 @@
 ## 4. Assets, Deployment & Repository
 - **GitHub Repository:** `git@github.com:himanshuramavat/himanshu-portfolio.git` (default branch `master`).
 - **Deployment Target:** Netlify via `netlify.toml` (`command = "npm run build"`, `publish = ".next"`, `NODE_VERSION = "22"`) for production domain `https://himanshuramavat.in`.
+- **CI Workflow:** `.github/workflows/ci.yml` runs `npm ci`, `npm run lint`, and `npm run build` on Node `22` for pushes/PRs to `master`.
 - **Documentation:** `README.md` covers local setup, environment variables, `data/*.json` content editing, and Netlify + custom domain setup.
 - **Active Assets:** `assets/headshot.jpg`, `public/Himanshu-Ramavat-CV.pdf`, `public/og.jpg` (`1200×630` OpenGraph card), `public/awards/employee-of-the-month.png`, and custom `"HR"` monogram icons (`app/icon.png`, `app/apple-icon.png`, `app/favicon.ico`). Unused legacy template assets and `lottie-web` have been removed.
 
