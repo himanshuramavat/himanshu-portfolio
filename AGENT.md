@@ -19,7 +19,8 @@
   - `/experience` — `app/experience/page.js` (`Experience` + `Awards` + `Testimonials` marquee)
   - `/projects` — `app/projects/page.js` (`Work` 2-column grid with underline category tabs)
   - `/contact` — `app/contact/page.js` (`Contact` + `Testimonials` marquee)
-- **Special App Router Files:** `app/loading.js`, `app/not-found.js`, `app/error.js`, `app/global-error.js`, `app/robots.js`, `app/sitemap.js`, `app/icon.png`, `app/apple-icon.png`, `app/favicon.ico`.
+  - `/404` — `app/404/page.js` (`components/NotFoundView.jsx`, `noindex, nofollow`, canonical `/404`)
+- **Special App Router Files & Proxy:** `proxy.js` (redirects unmatched routes to `/404` via `307`; update `VALID_PATHS` if adding new routes or `public/` files), `app/loading.js`, `app/not-found.js` (`NotFoundView`), `app/error.js`, `app/global-error.js`, `app/robots.js`, `app/sitemap.js`, `app/icon.png`, `app/apple-icon.png`, `app/favicon.ico`.
 - **Analytics Helper (`lib/analytics.js`):** Wraps `sendGAEvent` from `@next/third-parties/google` to track `cv_download`, `github_click`, `linkedin_click`, `contact_click`, and `project_view` (SSR-safe, PII-free, no-ops when `NEXT_PUBLIC_GA_ID` is unset).
 
 ---
@@ -31,7 +32,7 @@
   - `NEXT_PUBLIC_SITE_URL` for production canonical/sitemap/robots URL (defaults to `https://himanshuramavat.in`).
   - Configured for Netlify deployment via `netlify.toml` (`NODE_VERSION = "22"`, `npm run build`).
   - Optional `NEXT_PUBLIC_SOCIAL_*` overrides and `NEXT_PUBLIC_GA_ID`.
-- **Testimonials (`data/testimonials.json`):** Contains Himanshu's 2 LinkedIn recommendations (Khushi Rupera and Rohan Parmar) rendered in the responsive marquee (`components/Testimonials.jsx`).
+- **Testimonials (`data/testimonials.json`):** Contains Himanshu's 3 LinkedIn recommendations (Khushi Rupera, Rohan Parmar, and Bhavesh Baraiya) rendered in the responsive marquee (`components/Testimonials.jsx`).
 
 ---
 
