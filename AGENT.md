@@ -17,11 +17,12 @@
   - `/` — `app/page.js` (`IntroAnimation` + `Header` asymmetric split hero & Selected Work preview)
   - `/about` — `app/about/page.js` (`About` + `Skills` technical summary)
   - `/experience` — `app/experience/page.js` (`Experience` + `Awards` + `Testimonials` marquee)
-  - `/projects` — `app/projects/page.js` (`Work` 2-column grid with underline category tabs)
-  - `/contact` — `app/contact/page.js` (`Contact` + `Testimonials` marquee)
+  - `/projects` — `app/projects/page.js` (`Work` 2-column grid with underline category tabs + case study index)
+  - `/projects/[slug]` — `app/projects/[slug]/page.js` (7 static engineering case studies driven by `data/case-studies.js`)
+  - `/contact` — `app/contact/page.js` (`Contact` with inquiry-type selector & direct links)
   - `/404` — `app/404/page.js` (`components/NotFoundView.jsx`, `noindex, nofollow`, canonical `/404`)
-- **Special App Router Files & Proxy:** `proxy.js` (redirects unmatched routes to `/404` via `307`; update `VALID_PATHS` if adding new routes or `public/` files), `app/not-found.js` (`NotFoundView`), `app/error.js`, `app/global-error.js`, `app/robots.js`, `app/sitemap.js`, `app/icon.png`, `app/apple-icon.png`, `app/favicon.ico`.
-- **Analytics Helper (`lib/analytics.js`):** Wraps `sendGAEvent` from `@next/third-parties/google` to track `cv_download`, `github_click`, `linkedin_click`, `contact_click`, and `project_view` (SSR-safe, PII-free, no-ops when `NEXT_PUBLIC_GA_ID` is unset).
+- **Special App Router Files:** `app/not-found.js` (`NotFoundView` returning direct HTTP 404), `app/404/page.js` (`noindex, nofollow`, canonical `/404`), `app/error.js`, `app/global-error.js`, `app/robots.js`, `app/sitemap.js`, `app/icon.png`, `app/apple-icon.png`, `app/favicon.ico`.
+- **SEO & Analytics Helpers:** `lib/schema.js` (`Person`, `WebSite`, `ProfilePage`, `CollectionPage`, `ContactPage`, `CreativeWork`, `SoftwareSourceCode`, `BreadcrumbList`), `lib/metadata.js` (`buildMetadata`), `components/JsonLd.jsx` (`@graph` serializer), and `lib/analytics.js` (`sendGAEvent`).
 
 ---
 
@@ -32,7 +33,7 @@
   - `NEXT_PUBLIC_SITE_URL` for production canonical/sitemap/robots URL (defaults to `https://himanshuramavat.in`).
   - Configured for Netlify deployment via `netlify.toml` (`NODE_VERSION = "22"`, `npm run build`).
   - Optional `NEXT_PUBLIC_SOCIAL_*` overrides and `NEXT_PUBLIC_GA_ID`.
-- **Testimonials (`data/testimonials.json`):** Contains Himanshu's 3 LinkedIn recommendations (Khushi Rupera, Rohan Parmar, and Bhavesh Baraiya) rendered in the responsive marquee (`components/Testimonials.jsx`).
+- **Testimonials (`data/testimonials.json`):** Contains Himanshu's 3 LinkedIn recommendations (Khushi Rupera, Rohan Parmar, and Bhavesh Baraiya) rendered on `/experience` (`components/Testimonials.jsx`), with marquee loop/padding clones marked `aria-hidden="true"`.
 
 ---
 
@@ -40,8 +41,8 @@
 - **GitHub Repository:** `git@github.com:himanshuramavat/himanshu-portfolio.git` (default branch `master`).
 - **Deployment Target:** Netlify via `netlify.toml` (`command = "npm run build"`, `publish = ".next"`, `NODE_VERSION = "22"`) for production domain `https://himanshuramavat.in`.
 - **CI Workflow:** `.github/workflows/ci.yml` runs `npm ci`, `npm run lint`, and `npm run build` on Node `22` for pushes/PRs to `master`.
-- **Documentation:** `README.md` covers local setup, environment variables, `data/*.json` content editing, and Netlify + custom domain setup.
-- **Active Assets:** `assets/headshot.jpg`, `public/Himanshu-Ramavat-CV.pdf`, `public/og.jpg` (`1200×630` OpenGraph card), `public/awards/employee-of-the-month.png`, and custom `"HR"` monogram icons (`app/icon.png`, `app/apple-icon.png`, `app/favicon.ico`). Unused legacy template assets and `lottie-web` have been removed.
+- **Documentation:** `README.md` covers local setup, environment variables, `data/*.json` content editing, and Netlify + custom domain setup. `docs/content-roadmap.md` documents 7 technical article briefs grounded in verified projects.
+- **Active Assets:** `assets/headshot.jpg`, `public/Himanshu-Ramavat-CV.pdf`, `public/og.jpg` (`1200×630` OpenGraph card), `public/awards/employee-of-the-month.png`, `public/llms.txt`, and custom `"HR"` monogram icons (`app/icon.png`, `app/apple-icon.png`, `app/favicon.ico`). Unused legacy template assets and `lottie-web` have been removed.
 
 ---
 

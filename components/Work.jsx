@@ -1,10 +1,13 @@
 'use client'
 import React, { useEffect, useState } from 'react'
+import Link from 'next/link'
 import { motion, AnimatePresence } from 'motion/react'
+import { FiArrowRight } from 'react-icons/fi'
 import { workData, CATEGORIES, BADGE_LABELS, LINK_META, WORK_HEADING, WORK_SUBTITLE } from './work-data'
+import { PRIMARY_CASE_STUDY_BY_WORK_SLUG } from '@/data/case-studies'
 import { trackGithubClick, trackProjectView } from '@/lib/analytics'
 
-const Work = () => {
+const Work = ({ caseStudies = [] }) => {
   const [active, setActive] = useState('All')
   const [highlightedSlug, setHighlightedSlug] = useState('')
 
@@ -124,7 +127,24 @@ const Work = () => {
                 </div>
 
                 <h2 className="mt-4 text-lg font-medium text-ink dark:text-[#F3F2EE]">
-                  {project.title}
+                  {PRIMARY_CASE_STUDY_BY_WORK_SLUG[project.slug] ? (
+                    <Link
+                      href={PRIMARY_CASE_STUDY_BY_WORK_SLUG[project.slug]}
+                      onClick={() =>
+                        trackProjectView({
+                          projectName: project.title,
+                          projectCategory: project.categories?.[0],
+                          engagementType: 'case_study_open',
+                          sourcePage: '/projects',
+                        })
+                      }
+                      className="hover:text-slateAccent dark:hover:text-[#6C8EBA] transition-colors"
+                    >
+                      {project.title}
+                    </Link>
+                  ) : (
+                    project.title
+                  )}
                 </h2>
 
                 <p className="mt-2 text-sm text-stoneMuted dark:text-[#D6D3CD] leading-relaxed">
@@ -132,18 +152,37 @@ const Work = () => {
                 </p>
               </div>
 
-              {project.tags?.length > 0 && (
-                <div className="flex flex-wrap gap-1.5 mt-5 pt-4 border-t border-hairline dark:border-[#262624]">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="text-xs px-2 py-0.5 rounded border border-hairline dark:border-[#262624] text-stoneMuted dark:text-[#A8A29E]"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              )}
+              <div className="mt-5 pt-4 border-t border-hairline dark:border-[#262624] flex flex-wrap items-center justify-between gap-3">
+                {project.tags?.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="text-xs px-2 py-0.5 rounded border border-hairline dark:border-[#262624] text-stoneMuted dark:text-[#A8A29E]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+                {PRIMARY_CASE_STUDY_BY_WORK_SLUG[project.slug] && (
+                  <Link
+                    href={PRIMARY_CASE_STUDY_BY_WORK_SLUG[project.slug]}
+                    onClick={() =>
+                      trackProjectView({
+                        projectName: project.title,
+                        projectCategory: project.categories?.[0],
+                        engagementType: 'case_study_open',
+                        sourcePage: '/projects',
+                      })
+                    }
+                    className="inline-flex items-center gap-1 text-xs font-medium text-slateAccent dark:text-[#6C8EBA] hover:underline underline-offset-4 shrink-0"
+                  >
+                    Case study <FiArrowRight className="w-3 h-3" aria-hidden="true" />
+                  </Link>
+                )}
+              </div>
             </motion.article>
           ))}
         </AnimatePresence>
@@ -153,6 +192,53 @@ const Work = () => {
         <p className="text-center text-stoneMuted dark:text-[#A8A29E] mt-10">
           Nothing here yet.
         </p>
+      )}
+
+      {caseStudies.length > 0 && (
+        <div className="mt-14 pt-10 border-t border-hairline dark:border-[#262624]">
+          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-5">
+            <h2 className="font-serif text-2xl sm:text-3xl text-ink dark:text-[#F3F2EE]">
+              Architecture Case Studies
+            </h2>
+            <div className="flex flex-wrap gap-4 text-xs">
+              <Link
+                href="/experience"
+                className="text-slateAccent dark:text-[#6C8EBA] hover:underline underline-offset-4"
+              >
+                Professional Experience
+              </Link>
+              <Link
+                href="/about#skills"
+                className="text-slateAccent dark:text-[#6C8EBA] hover:underline underline-offset-4"
+              >
+                Technical Skills
+              </Link>
+              <Link
+                href="/contact"
+                className="text-ink dark:text-[#F3F2EE] font-medium hover:underline underline-offset-4"
+              >
+                Start an Inquiry →
+              </Link>
+            </div>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {caseStudies.map((study) => (
+              <Link
+                key={study.slug}
+                href={`/projects/${study.slug}`}
+                className="group p-4 rounded-xl border border-hairline dark:border-[#262624] bg-white/60 dark:bg-darkHover hover:border-slateAccent dark:hover:border-[#6C8EBA] transition-colors"
+              >
+                <p className="text-[11px] uppercase tracking-wider text-stoneMuted dark:text-[#A8A29E]">
+                  {study.category}
+                </p>
+                <h3 className="mt-1 text-sm font-medium text-ink dark:text-[#F3F2EE] group-hover:text-slateAccent dark:group-hover:text-[#6C8EBA] transition-colors">
+                  {study.title}
+                </h3>
+              </Link>
+            ))}
+          </div>
+        </div>
       )}
     </section>
   )

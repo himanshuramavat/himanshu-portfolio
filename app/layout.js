@@ -3,6 +3,8 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import NextTopLoader from "nextjs-toploader";
 import "./globals.css";
 import SiteShell from "@/components/SiteShell";
+import JsonLd from "@/components/JsonLd";
+import { DEFAULT_DESCRIPTION, SITE_URL, getRootGraphJsonLd } from "@/lib/schema";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -17,17 +19,13 @@ const instrumentSerif = Instrument_Serif({
   variable: "--font-serif",
 });
 
-const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://himanshuramavat.in").replace(/\/$/, "");
-const DESCRIPTION =
-  "Himanshu Ramavat is a PHP Developer with 4+ years of experience building MVC applications, Laravel projects, TYPO3 extensions, AI integrations, and MCP tools.";
-
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Himanshu Ramavat",
+    default: "Himanshu Ramavat – PHP & TYPO3 Backend Developer",
     template: "%s | Himanshu Ramavat",
   },
-  description: DESCRIPTION,
+  description: DEFAULT_DESCRIPTION,
   keywords: [
     "Himanshu Ramavat",
     "PHP Developer",
@@ -45,21 +43,21 @@ export const metadata = {
     type: "website",
     url: SITE_URL,
     siteName: "Himanshu Ramavat",
-    title: "Himanshu Ramavat | PHP Developer",
-    description: DESCRIPTION,
+    title: "Himanshu Ramavat – PHP & TYPO3 Backend Developer",
+    description: DEFAULT_DESCRIPTION,
     images: [
       {
         url: "/og.jpg",
         width: 1200,
         height: 630,
-        alt: "Himanshu Ramavat, PHP Developer",
+        alt: "Himanshu Ramavat – PHP and TYPO3 Backend Developer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Himanshu Ramavat | PHP Developer",
-    description: DESCRIPTION,
+    title: "Himanshu Ramavat – PHP & TYPO3 Backend Developer",
+    description: DEFAULT_DESCRIPTION,
     images: ["/og.jpg"],
   },
   robots: {
@@ -72,49 +70,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   const gaId = process.env.NEXT_PUBLIC_GA_ID;
-
-  const sameAs = [
-    process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN || "https://www.linkedin.com/in/himanshu-ramavat",
-    process.env.NEXT_PUBLIC_SOCIAL_GITHUB || "https://github.com/himanshuramavat",
-    process.env.NEXT_PUBLIC_SOCIAL_TWITTER,
-    process.env.NEXT_PUBLIC_SOCIAL_MEDIUM,
-    process.env.NEXT_PUBLIC_SOCIAL_DEVTO,
-  ].filter(Boolean);
-
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Person",
-        "@id": `${SITE_URL}/#person`,
-        name: "Himanshu Ramavat",
-        url: SITE_URL,
-        jobTitle: "PHP Developer",
-        description: DESCRIPTION,
-        image: `${SITE_URL}/og.jpg`,
-        sameAs,
-        knowsAbout: [
-          "PHP",
-          "Laravel",
-          "Symfony",
-          "TYPO3",
-          "REST APIs",
-          "AI Integration",
-          "MCP",
-          "MySQL",
-          "Docker",
-        ],
-      },
-      {
-        "@type": "WebSite",
-        "@id": `${SITE_URL}/#website`,
-        url: SITE_URL,
-        name: "Himanshu Ramavat",
-        description: DESCRIPTION,
-        publisher: { "@id": `${SITE_URL}/#person` },
-      },
-    ],
-  };
+  const jsonLd = getRootGraphJsonLd();
 
   return (
     <html lang="en" className="scroll-smooth" data-scroll-behavior="smooth" suppressHydrationWarning>
@@ -122,10 +78,7 @@ export default function RootLayout({ children }) {
         suppressHydrationWarning
         className={`${plusJakartaSans.variable} ${instrumentSerif.variable} font-sans antialiased leading-7 overflow-x-hidden bg-paper text-ink dark:bg-darkTheme dark:text-[#F3F2EE]`}
       >
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <JsonLd data={jsonLd} />
         <NextTopLoader color="#3B5B84" height={2} showSpinner={false} />
         <SiteShell>{children}</SiteShell>
         {gaId && <GoogleAnalytics gaId={gaId} />}

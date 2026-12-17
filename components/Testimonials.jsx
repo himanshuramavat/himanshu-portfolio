@@ -1,5 +1,5 @@
 'use client'
-import React, { useEffect, useState } from 'react'
+import React from 'react'
 import { usePathname } from 'next/navigation'
 import { motion } from 'motion/react'
 import { FaQuoteLeft } from 'react-icons/fa'
@@ -8,23 +8,11 @@ import { trackLinkedinClick } from '@/lib/analytics'
 
 const LINKEDIN_URL = process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN || 'https://www.linkedin.com/in/himanshu-ramavat'
 
-// Testimonial content is managed in /data/testimonials.json (fields: name,
-// position, url, content).
-//
-// Layout: responsive 3/2/1 columns of an infinite bottom-to-top marquee.
-// Motion itself lives in app/globals.css (@keyframes marquee-up).
-
-const COLUMNS_LG = 3
-const COLUMNS_SM = 2
-const COLUMNS_XS = 1
-
-// Seconds of travel per card. Higher = slower scroll.
-const SECONDS_PER_CARD = 12
+// Seconds of vertical scroll per testimonial card.
+const SECONDS_PER_CARD = 10
 
 const Card = ({ t, isDuplicate = false, sourcePage }) => (
-  // mb-4 must be on EVERY card (no space-y / gap) so both halves of the
-  // duplicated track are exactly the same height — see globals.css.
-  <div className="mb-4 rounded-2xl border border-hairline dark:border-[#262624] border-l-2 border-l-slateAccent dark:border-l-[#6C8EBA] bg-white/60 dark:bg-darkHover p-6 transition-colors duration-200 hover:border-stoneMuted/50 dark:hover:border-[#3A3A36]">
+  <article className="h-full rounded-2xl border border-hairline dark:border-[#262624] border-l-2 border-l-slateAccent dark:border-l-[#6C8EBA] bg-white/60 dark:bg-darkHover p-6 transition-colors duration-200 hover:border-stoneMuted/50 dark:hover:border-[#3A3A36]">
     <div className="flex items-start justify-between gap-3">
       <div className="min-w-0">
         {t.url ? (
@@ -50,62 +38,22 @@ const Card = ({ t, isDuplicate = false, sourcePage }) => (
     <p className="mt-4 text-sm text-stoneMuted dark:text-[#D6D3CD] leading-relaxed whitespace-pre-line">
       {t.content}
     </p>
-  </div>
+  </article>
 )
-
-const MarqueeColumn = ({ items, index, sourcePage }) => {
-  // Repeat single-item columns twice per half so each half exceeds the
-  // viewport height and loops seamlessly without blank gaps.
-  const unit = items.length === 1 ? [...items, ...items] : items
-  const duration = unit.length * SECONDS_PER_CARD + index * 3
-
-  return (
-    <div className="marquee-col relative h-full overflow-hidden">
-      <div className="marquee-track" style={{ '--marquee-duration': `${duration}s` }}>
-        {unit.map((t, i) => (
-          <Card key={`a-${i}`} t={t} sourcePage={sourcePage} />
-        ))}
-        {/* Duplicate copy: hidden from assistive tech and skipped in tab order. */}
-        {unit.map((t, i) => (
-          <div key={`b-${i}`} aria-hidden="true">
-            <Card t={t} isDuplicate sourcePage={sourcePage} />
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-const splitIntoColumns = (items, count) => {
-  const cols = Array.from({ length: count }, () => [])
-  items.forEach((t, i) => cols[i % count].push(t))
-  return cols.filter((c) => c.length > 0)
-}
-
-const useColumnCount = () => {
-  const [count, setCount] = useState(COLUMNS_LG)
-
-  useEffect(() => {
-    const sync = () => {
-      const w = window.innerWidth
-      setCount(w >= 1024 ? COLUMNS_LG : w >= 640 ? COLUMNS_SM : COLUMNS_XS)
-    }
-    sync()
-    window.addEventListener('resize', sync)
-    return () => window.removeEventListener('resize', sync)
-  }, [])
-
-  return count
-}
 
 const Testimonials = () => {
   const pathname = usePathname()
-  const columnCount = useColumnCount()
 
   if (!testimonials || testimonials.length === 0) return null
 
-  const columns = splitIntoColumns(testimonials, Math.min(columnCount, testimonials.length))
-  const compactHeight = testimonials.length <= 2
+  const gridColsClass =
+    testimonials.length === 1
+      ? 'grid-cols-1'
+      : testimonials.length === 2
+      ? 'grid-cols-1 md:grid-cols-2'
+      : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
+
+  const duration = Math.max(24, testimonials.length * SECONDS_PER_CARD)
 
   return (
     <section id="testimonials" className="w-full max-w-5xl mx-auto px-6 py-10 sm:py-14 scroll-mt-20">
@@ -129,19 +77,26 @@ const Testimonials = () => {
           >
             LinkedIn profile
           </a>
-          . Hover a column to pause it.
+          . Hover to pause.
         </p>
 
-        {/* Fixed-height viewport + top/bottom fade so cards ease in and out */}
+        {/* Fixed-height fade viewport with pure CSS responsive grid + seamless loop clone */}
         <div
-          className={`mt-8 w-full ${
-            compactHeight ? 'h-[380px] sm:h-[420px]' : 'h-[540px] sm:h-[600px]'
-          } grid gap-4 [mask-image:linear-gradient(to_bottom,transparent,black_10%,black_90%,transparent)] [-webkit-mask-image:linear-gradient(to_bottom,transparent,black_10%,black_90%,transparent)]`}
-          style={{ gridTemplateColumns: `repeat(${columns.length}, minmax(0, 1fr))` }}
+          className="marquee-col relative mt-8 w-full h-[460px] sm:h-[520px] overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_10%,black_90%,transparent)] [-webkit-mask-image:linear-gradient(to_bottom,transparent,black_10%,black_90%,transparent)]"
         >
-          {columns.map((items, i) => (
-            <MarqueeColumn key={i} items={items} index={i} sourcePage={pathname} />
-          ))}
+          <div className="marquee-track" style={{ '--marquee-duration': `${duration}s` }}>
+            <div className={`grid ${gridColsClass} gap-4 pb-4`}>
+              {testimonials.map((t, i) => (
+                <Card key={`a-${i}`} t={t} sourcePage={pathname} />
+              ))}
+            </div>
+            {/* Visual loop clone: identical height via pb-4 + gap-4, hidden from assistive tech */}
+            <div aria-hidden="true" className={`grid ${gridColsClass} gap-4 pb-4`}>
+              {testimonials.map((t, i) => (
+                <Card key={`b-${i}`} t={t} isDuplicate sourcePage={pathname} />
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>

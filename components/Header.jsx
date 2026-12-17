@@ -7,6 +7,7 @@ import { motion } from 'motion/react'
 import { FiArrowRight, FiDownload } from 'react-icons/fi'
 import site from '@/data/site.json'
 import work from '@/data/work.json'
+import { PRIMARY_CASE_STUDY_BY_WORK_SLUG } from '@/data/case-studies'
 import { trackContactClick, trackCvDownload, trackProjectView } from '@/lib/analytics'
 
 const featuredWork = work.items.filter((item) => item.featured).slice(0, 3)
@@ -33,7 +34,7 @@ const Header = () => {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.08 }}
-            className="font-serif text-4xl sm:text-5xl lg:text-[56px] leading-[1.08] tracking-tight text-ink dark:text-[#F3F2EE]"
+            className="font-serif text-3xl sm:text-4xl lg:text-[46px] leading-[1.1] tracking-tight text-ink dark:text-[#F3F2EE]"
           >
             {hero.headline}
           </motion.h1>
@@ -82,7 +83,7 @@ const Header = () => {
           <div className="aspect-[4/4.4] rounded-2xl overflow-hidden border border-hairline dark:border-[#262624] bg-lightHover dark:bg-darkHover">
             <Image
               src={assets.headshot}
-              alt="Himanshu Ramavat"
+              alt="Himanshu Ramavat – PHP and TYPO3 Backend Developer"
               preload
               fetchPriority="high"
               sizes="(max-width: 639px) 280px, 320px"
@@ -107,34 +108,63 @@ const Header = () => {
         </div>
 
         <div className="divide-y divide-hairline dark:divide-[#262624] border-y border-hairline dark:border-[#262624]">
-          {featuredWork.map((item) => (
+          {featuredWork.map((item) => {
+            const targetHref =
+              PRIMARY_CASE_STUDY_BY_WORK_SLUG[item.slug] ||
+              `/projects?project=${encodeURIComponent(item.slug)}`
+            return (
+              <Link
+                key={item.slug}
+                href={targetHref}
+                onClick={() =>
+                  trackProjectView({
+                    projectName: item.title,
+                    projectCategory: item.categories?.[0],
+                    engagementType: 'featured_card',
+                    sourcePage: '/',
+                  })
+                }
+                className="group py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 transition-colors hover:bg-lightHover/50 dark:hover:bg-darkHover/60 px-2 -mx-2 rounded-lg"
+              >
+                <div className="min-w-0">
+                  <h3 className="font-medium text-ink dark:text-[#F3F2EE] group-hover:text-slateAccent dark:group-hover:text-[#6C8EBA] transition-colors">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-stoneMuted dark:text-[#A8A29E] line-clamp-1 mt-0.5">
+                    {item.description}
+                  </p>
+                </div>
+                <div className="flex items-center gap-3 shrink-0 text-xs text-stoneMuted dark:text-[#A8A29E]">
+                  <span>{item.tags.slice(0, 3).join(' / ')}</span>
+                  <FiArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                </div>
+              </Link>
+            )
+          })}
+        </div>
+
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 text-sm text-stoneMuted dark:text-[#A8A29E]">
+          <span>Explore background, experience, and backend engineering stack:</span>
+          <div className="flex flex-wrap gap-5">
             <Link
-              key={item.slug}
-              href={`/projects?project=${encodeURIComponent(item.slug)}`}
-              onClick={() =>
-                trackProjectView({
-                  projectName: item.title,
-                  projectCategory: item.categories?.[0],
-                  engagementType: 'featured_card',
-                  sourcePage: '/',
-                })
-              }
-              className="group py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 transition-colors hover:bg-lightHover/50 dark:hover:bg-darkHover/60 px-2 -mx-2 rounded-lg"
+              href="/about"
+              className="text-ink dark:text-[#F3F2EE] hover:text-slateAccent dark:hover:text-[#6C8EBA] underline underline-offset-4 decoration-hairline transition-colors"
             >
-              <div className="min-w-0">
-                <h3 className="font-medium text-ink dark:text-[#F3F2EE] group-hover:text-slateAccent dark:group-hover:text-[#6C8EBA] transition-colors">
-                  {item.title}
-                </h3>
-                <p className="text-sm text-stoneMuted dark:text-[#A8A29E] line-clamp-1 mt-0.5">
-                  {item.description}
-                </p>
-              </div>
-              <div className="flex items-center gap-3 shrink-0 text-xs text-stoneMuted dark:text-[#A8A29E]">
-                <span>{item.tags.slice(0, 3).join(' / ')}</span>
-                <FiArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-              </div>
+              About & Skills
             </Link>
-          ))}
+            <Link
+              href="/experience"
+              className="text-ink dark:text-[#F3F2EE] hover:text-slateAccent dark:hover:text-[#6C8EBA] underline underline-offset-4 decoration-hairline transition-colors"
+            >
+              Experience at NITSAN
+            </Link>
+            <Link
+              href="/contact"
+              className="text-ink dark:text-[#F3F2EE] hover:text-slateAccent dark:hover:text-[#6C8EBA] underline underline-offset-4 decoration-hairline transition-colors"
+            >
+              Contact & Inquiries
+            </Link>
+          </div>
         </div>
       </section>
     </div>

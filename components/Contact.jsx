@@ -1,5 +1,6 @@
 'use client'
 import React, { useState } from 'react'
+import Link from 'next/link'
 import { motion } from 'motion/react'
 import { FiArrowRight } from 'react-icons/fi'
 import site from '@/data/site.json'
@@ -59,9 +60,19 @@ const Contact = () => {
         <h1 className="font-serif text-4xl sm:text-5xl tracking-tight text-ink dark:text-[#F3F2EE]">
           {site.contact.heading}
         </h1>
-        <p className="text-base text-stoneMuted dark:text-[#A8A29E] max-w-xl mt-2">
+        <p className="text-base text-stoneMuted dark:text-[#A8A29E] max-w-2xl mt-2">
           {site.contact.subtitle}
         </p>
+        <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-xs text-stoneMuted dark:text-[#A8A29E]">
+          <span>
+            <strong className="font-medium text-ink dark:text-[#F3F2EE]">Employment:</strong>{' '}
+            Full-time PHP, Laravel, Symfony &amp; TYPO3 Backend Developer roles
+          </span>
+          <span>
+            <strong className="font-medium text-ink dark:text-[#F3F2EE]">Technical Projects:</strong>{' '}
+            TYPO3 architecture, version upgrades, and AI / MCP integrations
+          </span>
+        </div>
       </motion.div>
 
       <div className="grid md:grid-cols-[260px_1fr] gap-10 mt-10 items-start">
@@ -126,6 +137,21 @@ const Contact = () => {
             <p className="text-[11px] uppercase tracking-wider text-stoneMuted dark:text-[#A8A29E]">Location</p>
             <p className="mt-1 text-ink dark:text-[#F3F2EE]">{site.contact.location}</p>
           </div>
+
+          <div className="py-3 flex flex-col gap-1 text-xs">
+            <Link
+              href="/experience"
+              className="py-1.5 inline-block text-slateAccent dark:text-[#6C8EBA] hover:underline underline-offset-4"
+            >
+              Experience &amp; Recommendations →
+            </Link>
+            <Link
+              href="/projects"
+              className="py-1.5 inline-block text-slateAccent dark:text-[#6C8EBA] hover:underline underline-offset-4"
+            >
+              Engineering Case Studies →
+            </Link>
+          </div>
         </motion.div>
 
         {/* Right: Contact form */}
@@ -170,13 +196,33 @@ const Contact = () => {
             </div>
 
             <div>
+              <label htmlFor="contact-inquiry-type" className="block text-xs font-medium text-ink dark:text-[#F3F2EE] mb-1.5">
+                Inquiry Type
+              </label>
+              <select
+                id="contact-inquiry-type"
+                name="inquiry_type"
+                defaultValue="Full-time Backend Role (PHP / Laravel / TYPO3)"
+                className="w-full p-3 text-sm outline-none border border-hairline dark:border-[#262624] rounded-lg bg-paper dark:bg-darkTheme text-ink dark:text-[#F3F2EE] focus:border-slateAccent dark:focus:border-[#6C8EBA] transition-colors"
+              >
+                <option value="Full-time Backend Role (PHP / Laravel / TYPO3)">
+                  Full-time Backend Role (PHP / Laravel / TYPO3)
+                </option>
+                <option value="Technical Project / TYPO3 & AI Consulting">
+                  Technical Project / TYPO3 &amp; AI Consulting
+                </option>
+                <option value="General Inquiry">General Inquiry</option>
+              </select>
+            </div>
+
+            <div>
               <label htmlFor="contact-message" className="block text-xs font-medium text-ink dark:text-[#F3F2EE] mb-1.5">
                 Message
               </label>
               <textarea
                 id="contact-message"
                 rows="5"
-                placeholder="Tell me about your Laravel, TYPO3, or backend project..."
+                placeholder="Share role details or project scope (Laravel, TYPO3, Symfony AI, or MCP)..."
                 required
                 name="message"
                 className="w-full p-3 text-sm outline-none border border-hairline dark:border-[#262624] rounded-lg bg-paper dark:bg-darkTheme text-ink dark:text-[#F3F2EE] placeholder:text-stoneMuted/70 focus:border-slateAccent dark:focus:border-[#6C8EBA] transition-colors resize-y"
@@ -192,7 +238,11 @@ const Contact = () => {
             {sending ? 'Sending...' : cooldown ? 'Sent ✓' : 'Send message'} <FiArrowRight className="w-4 h-4" />
           </button>
 
-          {result && <p className="mt-4 text-sm text-stoneMuted dark:text-[#D6D3CD]">{result}</p>}
+          {result && (
+            <p role="status" aria-live="polite" className="mt-4 text-sm text-stoneMuted dark:text-[#D6D3CD]">
+              {result}
+            </p>
+          )}
         </motion.form>
       </div>
     </section>

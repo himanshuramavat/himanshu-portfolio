@@ -1,5 +1,6 @@
 'use client'
 import React from 'react'
+import Link from 'next/link'
 import { motion } from 'motion/react'
 import experience from '@/data/experience.json'
 
@@ -75,6 +76,50 @@ const Experience = () => {
             </div>
           </motion.div>
         ))}
+      </div>
+
+      <div className="pt-6 border-t border-hairline dark:border-[#262624] flex flex-wrap items-center justify-between gap-4 text-sm">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <span className="text-xs uppercase tracking-wider text-stoneMuted dark:text-[#A8A29E]">
+            Related Case Studies:
+          </span>
+          <Link
+            href="/projects/typo3-ai-foundation"
+            className="text-slateAccent dark:text-[#6C8EBA] hover:underline underline-offset-4"
+          >
+            TYPO3 AI Foundation
+          </Link>
+          <Link
+            href="/projects/typo3-mcp-server"
+            className="text-slateAccent dark:text-[#6C8EBA] hover:underline underline-offset-4"
+          >
+            100+ Tool MCP Server
+          </Link>
+          <Link
+            href="/projects/t3ai-typo3-extension"
+            className="text-slateAccent dark:text-[#6C8EBA] hover:underline underline-offset-4"
+          >
+            T3AI Suite
+          </Link>
+          <Link
+            href="/projects/symfony-ai-integration"
+            className="text-slateAccent dark:text-[#6C8EBA] hover:underline underline-offset-4"
+          >
+            Symfony AI Bridges
+          </Link>
+          <Link
+            href="/projects/typo3-migrations-upgrades"
+            className="text-slateAccent dark:text-[#6C8EBA] hover:underline underline-offset-4"
+          >
+            20+ TYPO3 Upgrades
+          </Link>
+        </div>
+        <Link
+          href="/about#skills"
+          className="text-ink dark:text-[#F3F2EE] hover:underline underline-offset-4"
+        >
+          Full Technical Stack →
+        </Link>
       </div>
     </section>
   )

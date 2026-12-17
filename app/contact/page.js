@@ -1,21 +1,28 @@
 import Contact from "@/components/Contact";
-import Testimonials from "@/components/Testimonials";
+import JsonLd from "@/components/JsonLd";
+import { buildMetadata } from "@/lib/metadata";
+import { getBreadcrumbJsonLd, getContactPageJsonLd } from "@/lib/schema";
 
-const description =
-  "Get in touch with Himanshu Ramavat for PHP, Laravel, TYPO3, or AI integration roles and collaborations.";
-
-export const metadata = {
-  title: "Contact",
-  description,
-  alternates: { canonical: "/contact" },
-  openGraph: { title: "Contact | Himanshu Ramavat", description, url: "/contact" },
-};
+export const metadata = buildMetadata({
+  title: "Contact Himanshu Ramavat – PHP Developer",
+  description:
+    "Contact Himanshu Ramavat for full-time PHP, Laravel, and TYPO3 developer roles or technical architecture and AI / MCP integration inquiries.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
     <div className="pt-20 min-h-screen">
+      <JsonLd
+        data={[
+          getContactPageJsonLd(),
+          getBreadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Contact", path: "/contact" },
+          ]),
+        ]}
+      />
       <Contact />
-      <Testimonials />
     </div>
   );
 }

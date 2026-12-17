@@ -1,6 +1,7 @@
 'use client'
 import { assets } from '@/assets/assets'
 import Image from 'next/image'
+import Link from 'next/link'
 import React from 'react'
 import { motion } from 'motion/react'
 import about from '@/data/about.json'
@@ -45,8 +46,9 @@ const About = () => {
         <div className="aspect-[4/4.6] w-full max-w-[280px] rounded-2xl overflow-hidden border border-hairline dark:border-[#262624] bg-lightHover dark:bg-darkHover">
           <Image
             src={assets.headshot}
-            alt="Himanshu Ramavat"
-            priority
+            alt="Himanshu Ramavat – PHP and TYPO3 Backend Developer"
+            preload
+            sizes="(max-width: 767px) 280px, 280px"
             className="w-full h-full object-cover object-top"
           />
         </div>
@@ -103,6 +105,27 @@ const About = () => {
           </div>
         ))}
       </motion.div>
+
+      <div className="mt-6 flex flex-wrap gap-5 text-sm">
+        <Link
+          href="/experience"
+          className="text-slateAccent dark:text-[#6C8EBA] hover:underline underline-offset-4"
+        >
+          View Career Experience →
+        </Link>
+        <Link
+          href="/projects"
+          className="text-slateAccent dark:text-[#6C8EBA] hover:underline underline-offset-4"
+        >
+          Browse TYPO3, AI & Laravel Case Studies →
+        </Link>
+        <Link
+          href="/contact"
+          className="text-ink dark:text-[#F3F2EE] hover:underline underline-offset-4"
+        >
+          Contact for Backend Roles →
+        </Link>
+      </div>
     </section>
   )
 }

@@ -1,5 +1,6 @@
 'use client'
 import React from 'react'
+import Link from 'next/link'
 import { motion } from 'motion/react'
 import skills from '@/data/skills.json'
 
@@ -31,6 +32,38 @@ const Skills = () => {
           </div>
         ))}
       </div>
+
+      <p className="mt-6 text-sm text-stoneMuted dark:text-[#A8A29E]">
+        See these technologies applied in{' '}
+        <Link
+          href="/projects/typo3-ai-foundation"
+          className="text-ink dark:text-[#F3F2EE] underline underline-offset-4 decoration-hairline hover:text-slateAccent dark:hover:text-[#6C8EBA]"
+        >
+          TYPO3 AI Foundation
+        </Link>
+        ,{' '}
+        <Link
+          href="/projects/typo3-mcp-server"
+          className="text-ink dark:text-[#F3F2EE] underline underline-offset-4 decoration-hairline hover:text-slateAccent dark:hover:text-[#6C8EBA]"
+        >
+          100+ tool MCP Server
+        </Link>
+        ,{' '}
+        <Link
+          href="/projects/symfony-ai-integration"
+          className="text-ink dark:text-[#F3F2EE] underline underline-offset-4 decoration-hairline hover:text-slateAccent dark:hover:text-[#6C8EBA]"
+        >
+          Symfony AI provider bridges
+        </Link>
+        , and{' '}
+        <Link
+          href="/projects/php-ci-docker-image"
+          className="text-ink dark:text-[#F3F2EE] underline underline-offset-4 decoration-hairline hover:text-slateAccent dark:hover:text-[#6C8EBA]"
+        >
+          php-ci Docker pipelines
+        </Link>
+        .
+      </p>
     </motion.section>
   )
 }

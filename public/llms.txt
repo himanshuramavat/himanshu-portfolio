@@ -1,0 +1,30 @@
+# Himanshu Ramavat — PHP & TYPO3 Backend Developer
+
+> Personal engineering portfolio of Himanshu Ramavat (Bhavnagar, Gujarat, India): PHP, Laravel, Symfony, TYPO3 extensions, Symfony AI provider bridges, and Model Context Protocol (MCP) tooling.
+
+## Core Identity & Focus
+- Name: Himanshu Ramavat
+- Primary Role: PHP & TYPO3 Backend Developer (4+ years at NITSAN: TYPO3 Agency)
+- Core Stack: PHP, Laravel, Symfony, TYPO3, REST APIs, MVC, MySQL, MariaDB, Docker, GitHub Actions, GitLab CI
+- AI & Integration Focus: Symfony AI provider bridges (OpenAI, Claude, Gemini, Mistral, Ollama), SSE streaming, TYPO3 MCP server (100+ permission-aware tools)
+
+## Public Pages
+- [Home](https://himanshuramavat.in/): Overview, positioning, and featured case studies.
+- [About & Technical Summary](https://himanshuramavat.in/about): Biography, education (B.E. Information Technology, GTU), languages, metrics, and 6-group technical summary.
+- [Experience & Recommendations](https://himanshuramavat.in/experience): Career timeline at NITSAN, awards, certifications, and verified LinkedIn recommendations.
+- [Projects & Open Source](https://himanshuramavat.in/projects): Filterable portfolio across AI & MCP, TYPO3, Laravel, Open Source, and DevOps & CI.
+- [Contact](https://himanshuramavat.in/contact): Direct email, phone, GitHub, LinkedIn, and structured inquiry form.
+
+## Engineering Case Studies
+- [TYPO3 AI Foundation (ns_t3af)](https://himanshuramavat.in/projects/typo3-ai-foundation): Open-source foundation centralizing AI providers, prompts, backend permissions, cost logs, and an integrated MCP server.
+- [TYPO3 MCP Server (100+ Tools)](https://himanshuramavat.in/projects/typo3-mcp-server): Permission-aware MCP tool server integrated into `ns_t3af` for AI agents such as Claude.
+- [T3Planet AI Product Line (T3AI)](https://himanshuramavat.in/projects/t3ai-typo3-extension): Commercial TYPO3 AI suite covering content writing, SEO, image generation, localization, chatbot, search, and accessibility.
+- [Symfony AI Provider Integration](https://himanshuramavat.in/projects/symfony-ai-integration): Unified LLM provider bridges and SSE streaming pipeline inside TYPO3.
+- [T3 DataTable (t3_datatable)](https://himanshuramavat.in/projects/t3-datatable): Reusable server-side AJAX data grid for TYPO3 backend modules published on Packagist and TYPO3 TER.
+- [php-ci Docker Image](https://himanshuramavat.in/projects/php-ci-docker-image): Reusable PHP + Composer Docker container for GitHub Actions and GitLab CI.
+- [20+ TYPO3 Upgrades & Core Contributions](https://himanshuramavat.in/projects/typo3-migrations-upgrades): Version migrations from small sites to large-scale platforms and upstream TYPO3 Core commits.
+
+## Verified Profiles
+- GitHub: https://github.com/himanshuramavat
+- LinkedIn: https://www.linkedin.com/in/himanshu-ramavat
+- Email: mailto:himanshuramavat07@gmail.com
