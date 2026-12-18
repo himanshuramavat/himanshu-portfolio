@@ -292,6 +292,52 @@ export const CASE_STUDIES = [
       live: "https://typo3.org"
     },
     relatedSlugs: ["t3-datatable", "typo3-ai-foundation", "php-ci-docker-image"]
+  },
+  {
+    slug: "ai-daily-intelligence",
+    workSlug: "ai-daily",
+    title: "AI Daily Intelligence",
+    seoTitle: "AI Daily Intelligence Case Study – Himanshu Ramavat",
+    schemaType: "SoftwareSourceCode",
+    codeRepository: "https://github.com/HimanshuRamavat07/HimanshuRamavat07",
+    programmingLanguage: ["Python", "JavaScript", "HTML", "CSS"],
+    metaDescription:
+      "How Himanshu Ramavat built AI Daily Intelligence, an automated AI briefing journal assembled with Python, GitHub Actions, GitHub Pages, and RSS.",
+    category: "AI Automation & Static Publishing",
+    tags: ["Python", "GitHub Actions", "GitHub Pages", "Cursor AI", "Vanilla JS", "RSS 2.0"],
+    role: "Creator & Maintainer",
+    summary:
+      "An automated daily AI briefing site covering frontier AI releases, agents, developer tools, research papers, infrastructure, and security disclosures—assembled with Python and published to GitHub Pages with an archive, ⌘K search, and RSS 2.0 feed.",
+    overview: [
+      "AI Daily Intelligence (aidaily.is-a.bot) is a personal automated technical journal that publishes daily AI-drafted briefings across standardized topic sections including AI, Software & Development, Startups, and Technology.",
+      "Rather than maintaining a database-backed CMS, the entire publishing pipeline runs through Python build scripts, GitHub Actions, and static deployment on GitHub Pages—supporting fast page loads, a searchable archive, dark/light theme toggling, and RSS 2.0 syndication."
+    ],
+    problemStatement:
+      "Keeping up with daily AI model releases, research papers, tooling updates, and policy or security disclosures across scattered sources takes significant manual curation and reading time.",
+    technicalChallenge:
+      "Turning AI-drafted daily summaries into a consistent, searchable static publication with automated metadata injection, table-of-contents generation, search indexing, and human review before publishing.",
+    architecture: [
+      "Topic Discovery: An AI agent scans public releases, research papers, and developer announcements daily.",
+      "AI Drafting: Briefings are drafted across standardized topic sections covering the prior 24 hours.",
+      "Python Assembly: Scripts inject page metadata, table of contents, search index records (search-data.js), RSS 2.0 feed entries, and styling.",
+      "Merge & Deploy: Human-reviewed briefings publish statically to GitHub Pages via GitHub Actions once merged.",
+      "Frontend UX: Zero-framework Vanilla JS powers the ⌘K search overlay, year/month/topic archive filtering, and color theme toggle."
+    ],
+    contribution: [
+      "Built the automated briefing pipeline, Python assembly scripts, and GitHub Pages publishing workflow.",
+      "Implemented the static editorial UI, archive filters (year, month, topic), ⌘K search overlay, RSS 2.0 feed, and light/dark theme switching.",
+      "Configured custom .is-a.bot domain deployment and owner-reviewed merge publishing cadence."
+    ],
+    outcomes: [
+      "Published 99 daily briefings in the searchable static archive (as of December 18, 2026).",
+      "Live at aidaily.is-a.bot with RSS 2.0 syndication and full source hosted on GitHub.",
+      "Transparently notes that AI drafts the text without automated fact-checking; briefings go live after owner merge."
+    ],
+    links: {
+      github: "https://github.com/HimanshuRamavat07/HimanshuRamavat07",
+      live: "https://aidaily.is-a.bot/"
+    },
+    relatedSlugs: ["php-ci-docker-image", "typo3-ai-foundation", "typo3-mcp-server"]
   }
 ];
 
@@ -305,4 +351,5 @@ export const PRIMARY_CASE_STUDY_BY_WORK_SLUG = {
   "t3-datatable": "/projects/t3-datatable",
   "php-ci": "/projects/php-ci-docker-image",
   "typo3-core": "/projects/typo3-migrations-upgrades",
+  "ai-daily": "/projects/ai-daily-intelligence",
 };

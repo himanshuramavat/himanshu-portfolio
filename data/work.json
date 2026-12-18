@@ -85,6 +85,18 @@
       }
     },
     {
+      "slug": "ai-daily",
+      "title": "AI Daily Intelligence",
+      "featured": false,
+      "categories": ["AI & MCP", "DevOps & CI", "Open Source"],
+      "description": "Built an automated daily AI briefing journal assembled with Python, GitHub Actions, and GitHub Pages, featuring searchable archives, ⌘K search, and RSS 2.0.",
+      "tags": ["Python", "GitHub Actions", "GitHub Pages", "Vanilla JS", "RSS 2.0"],
+      "links": {
+        "github": "https://github.com/HimanshuRamavat07/HimanshuRamavat07",
+        "live": "https://aidaily.is-a.bot/"
+      }
+    },
+    {
       "slug": "ai-project-onboarding",
       "title": "AI Project Onboarding",
       "featured": false,

@@ -23,6 +23,7 @@
 - [T3 DataTable (t3_datatable)](https://himanshuramavat.in/projects/t3-datatable): Reusable server-side AJAX data grid for TYPO3 backend modules published on Packagist and TYPO3 TER.
 - [php-ci Docker Image](https://himanshuramavat.in/projects/php-ci-docker-image): Reusable PHP + Composer Docker container for GitHub Actions and GitLab CI.
 - [20+ TYPO3 Upgrades & Core Contributions](https://himanshuramavat.in/projects/typo3-migrations-upgrades): Version migrations from small sites to large-scale platforms and upstream TYPO3 Core commits.
+- [AI Daily Intelligence](https://himanshuramavat.in/projects/ai-daily-intelligence): Automated daily AI briefing site ([aidaily.is-a.bot](https://aidaily.is-a.bot/)) assembled with Python, GitHub Actions, GitHub Pages, Vanilla JS search, and RSS 2.0.
 
 ## Verified Profiles
 - GitHub: https://github.com/himanshuramavat

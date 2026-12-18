@@ -18,7 +18,7 @@
   - `/about` — `app/about/page.js` (`About` + `Skills` technical summary)
   - `/experience` — `app/experience/page.js` (`Experience` + `Awards` + `Testimonials` marquee)
   - `/projects` — `app/projects/page.js` (`Work` 2-column grid with underline category tabs + case study index)
-  - `/projects/[slug]` — `app/projects/[slug]/page.js` (7 static engineering case studies driven by `data/case-studies.js`)
+  - `/projects/[slug]` — `app/projects/[slug]/page.js` (8 static engineering case studies driven by `data/case-studies.js`)
   - `/contact` — `app/contact/page.js` (`Contact` with inquiry-type selector & direct links)
   - `/404` — `app/404/page.js` (`components/NotFoundView.jsx`, `noindex, nofollow`, canonical `/404`)
 - **Special App Router Files:** `app/not-found.js` (`NotFoundView` returning direct HTTP 404), `app/404/page.js` (`noindex, nofollow`, canonical `/404`), `app/error.js`, `app/global-error.js`, `app/robots.js`, `app/sitemap.js`, `app/icon.png`, `app/apple-icon.png`, `app/favicon.ico`.
