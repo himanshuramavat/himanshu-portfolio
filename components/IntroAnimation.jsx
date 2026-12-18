@@ -66,7 +66,7 @@ const IntroAnimation = ({ children }) => {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: 'easeOut' }}
-            className="font-serif text-5xl sm:text-6xl tracking-tight text-ink dark:text-[#F3F2EE] select-none"
+            className="font-serif text-5xl sm:text-6xl leading-[1.15] sm:leading-[1.15] tracking-[-0.01em] text-ink dark:text-[#F3F2EE] select-none"
           >
             Namaste.
           </motion.span>

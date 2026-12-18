@@ -57,7 +57,7 @@ const Contact = () => {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.4 }}
       >
-        <h1 className="font-serif text-4xl sm:text-5xl tracking-tight text-ink dark:text-[#F3F2EE]">
+        <h1 className="font-serif text-4xl sm:text-5xl leading-[1.2] sm:leading-[1.18] tracking-[-0.01em] text-ink dark:text-[#F3F2EE]">
           {site.contact.heading}
         </h1>
         <p className="text-base text-stoneMuted dark:text-[#A8A29E] max-w-2xl mt-2">

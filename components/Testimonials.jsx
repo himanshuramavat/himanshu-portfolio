@@ -62,7 +62,7 @@ const Testimonials = () => {
           initial={{ y: 10, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.4 }}
-          className="font-serif text-3xl sm:text-4xl text-ink dark:text-[#F3F2EE]"
+          className="font-serif text-3xl sm:text-4xl leading-[1.2] sm:leading-[1.2] text-ink dark:text-[#F3F2EE]"
         >
           Testimonials
         </motion.h2>

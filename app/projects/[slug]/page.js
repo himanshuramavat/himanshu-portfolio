@@ -79,7 +79,7 @@ export default async function ProjectCaseStudyPage({ params }) {
         <p className="text-xs uppercase tracking-wider text-slateAccent dark:text-[#6C8EBA] font-medium">
           {study.category}
         </p>
-        <h1 className="mt-2 font-serif text-3xl sm:text-5xl tracking-tight leading-[1.1] text-ink dark:text-[#F3F2EE]">
+        <h1 className="mt-2 font-serif text-3xl sm:text-5xl leading-[1.2] sm:leading-[1.18] tracking-[-0.01em] text-ink dark:text-[#F3F2EE]">
           {study.title}
         </h1>
         <p className="mt-4 text-base sm:text-lg text-stoneMuted dark:text-[#D6D3CD] leading-relaxed">

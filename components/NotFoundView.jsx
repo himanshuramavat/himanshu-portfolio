@@ -6,7 +6,7 @@ import Link from "next/link";
 export default function NotFoundView() {
   return (
     <div className="pt-24 min-h-[80vh] flex flex-col items-center justify-center text-center px-6">
-      <p className="font-serif text-7xl sm:text-9xl tracking-tight text-ink dark:text-[#F3F2EE]">
+      <p className="font-serif text-7xl sm:text-9xl leading-[1.08] sm:leading-[1.05] tracking-[-0.01em] text-ink dark:text-[#F3F2EE]">
         404
       </p>
       <h1 className="mt-4 text-2xl sm:text-3xl font-medium text-ink dark:text-[#F3F2EE]">

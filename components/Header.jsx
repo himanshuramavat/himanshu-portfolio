@@ -34,7 +34,7 @@ const Header = () => {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.08 }}
-            className="font-serif text-3xl sm:text-4xl lg:text-[46px] leading-[1.1] tracking-tight text-ink dark:text-[#F3F2EE]"
+            className="font-serif text-3xl sm:text-4xl lg:text-[46px] leading-[1.2] sm:leading-[1.2] lg:leading-[1.18] tracking-[-0.01em] text-ink dark:text-[#F3F2EE]"
           >
             {hero.headline}
           </motion.h1>
