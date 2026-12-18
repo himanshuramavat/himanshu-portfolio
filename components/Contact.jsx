@@ -24,15 +24,25 @@ const Contact = () => {
 
     setSending(true)
     setResult('Sending....')
-    formData.append('access_key', process.env.NEXT_PUBLIC_W3FORMS_ACCESS_KEY)
+
+    const payload = {
+      name: String(formData.get('name') || ''),
+      email: String(formData.get('email') || ''),
+      inquiry_type: String(formData.get('inquiry_type') || ''),
+      message: String(formData.get('message') || ''),
+      botcheck: String(formData.get('botcheck') || ''),
+    }
 
     try {
-      const response = await fetch('https://api.w3forms.com/submit', {
+      const response = await fetch('/api/contact', {
         method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: formData,
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(payload),
       })
-      await response.json()
+      const data = await response.json().catch(() => ({}))
 
       if (response.ok) {
         trackContactClick({ contactType: 'form', sourcePage: '/contact' })
@@ -41,7 +51,11 @@ const Contact = () => {
         setCooldown(true)
         setTimeout(() => setCooldown(false), 30000)
       } else {
-        setResult(`Something went wrong. You can email me directly at ${site.contact.email}.`)
+        setResult(
+          data?.error
+            ? `${data.error} You can email me directly at ${site.contact.email}.`
+            : `Something went wrong. You can email me directly at ${site.contact.email}.`
+        )
       }
     } catch {
       setResult(`Something went wrong. You can email me directly at ${site.contact.email}.`)

@@ -7,7 +7,7 @@
 - **Typography:** `Instrument_Serif` (`--font-serif`) + `Plus_Jakarta_Sans` (`--font-sans`) loaded via `next/font/google` in `app/layout.js`.
 - **Animations & Icons:** `motion` (`^11.15.0`), Font Awesome (`@fortawesome/react-fontawesome`, `@fortawesome/free-brands-svg-icons`), `react-icons`, and `nextjs-toploader`.
 - **Content / Data:** Static JSON files in `data/` (`about.json`, `awards.json`, `experience.json`, `site.json`, `skills.json`, `testimonials.json`, `work.json`).
-- **Analytics & Forms:** `@next/third-parties` (`GoogleAnalytics`) and Web3Forms (`https://api.w3forms.com/submit`) for the contact form.
+- **Analytics & Forms:** `@next/third-parties` (`GoogleAnalytics`) and server-side Resend Email API (`app/api/contact/route.js`) for the contact form.
 
 ---
 
@@ -29,7 +29,7 @@
 ## 3. Environment & Runtime Notes
 - **Node.js Version Requirement:** Next.js `16.2.12` requires Node `>=20.9.0` (the default `v20.5.0` fails `next build`; use nvm Node `v22.23.2`).
 - **Environment File (`.env.local`):** Copy `.env.example` to `.env.local` and set:
-  - `NEXT_PUBLIC_W3FORMS_ACCESS_KEY` for contact form submissions.
+  - `RESEND_API_KEY` (plus optional `CONTACT_TO_EMAIL` and `CONTACT_FROM_EMAIL`) for server-side contact form submissions via `app/api/contact/route.js`.
   - `NEXT_PUBLIC_SITE_URL` for production canonical/sitemap/robots URL (defaults to `https://himanshuramavat.in`).
   - Configured for Netlify deployment via `netlify.toml` (`NODE_VERSION = "22"`, `npm run build`).
   - Optional `NEXT_PUBLIC_SOCIAL_*` overrides and `NEXT_PUBLIC_GA_ID`.

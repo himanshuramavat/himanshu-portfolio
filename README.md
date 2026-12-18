@@ -8,7 +8,7 @@ Personal portfolio website for **Himanshu Ramavat** (PHP Developer · Laravel ·
 - **Styling:** Tailwind CSS (`darkMode: 'selector'`), Warm Editorial palette (`#F8F7F4` / `#141413` / `#3B5B84`)
 - **Typography:** `Instrument Serif` & `Plus Jakarta Sans` via `next/font/google`
 - **Motion & Icons:** `motion`, `@fortawesome/react-fontawesome`, `react-icons`, `nextjs-toploader`
-- **Forms & Analytics:** Web3Forms (`NEXT_PUBLIC_W3FORMS_ACCESS_KEY`) & Google Analytics (`@next/third-parties/google`)
+- **Forms & Analytics:** Resend Email API (`RESEND_API_KEY`, server-side `/api/contact`) & Google Analytics (`@next/third-parties/google`)
 
 ## Local Development
 
@@ -38,7 +38,9 @@ Configure these in `.env.local` for local testing and in **Netlify → Site conf
 | Variable | Purpose |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Canonical base URL (`https://himanshuramavat.in`) |
-| `NEXT_PUBLIC_W3FORMS_ACCESS_KEY` | Web3Forms key for `/contact` form submissions |
+| `RESEND_API_KEY` | Server-side Resend API key for `/api/contact` form submissions |
+| `CONTACT_TO_EMAIL` | Destination inbox for contact inquiries (defaults to `himanshuramavat07@gmail.com`) |
+| `CONTACT_FROM_EMAIL` | Sender address (use verified domain e.g. `Portfolio <contact@himanshuramavat.in>`, or `onboarding@resend.dev` for testing) |
 | `NEXT_PUBLIC_SOCIAL_LINKEDIN` | Optional override for LinkedIn URL |
 | `NEXT_PUBLIC_SOCIAL_GITHUB` | Optional override for GitHub URL |
 | `NEXT_PUBLIC_SOCIAL_TWITTER` | Optional X / Twitter profile URL |
