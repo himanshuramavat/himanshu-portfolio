@@ -7,7 +7,7 @@ import { motion } from 'motion/react'
 import { FiArrowRight, FiDownload } from 'react-icons/fi'
 import site from '@/data/site.json'
 import work from '@/data/work.json'
-import { PRIMARY_CASE_STUDY_BY_WORK_SLUG } from '@/data/case-studies'
+import { CASE_STUDIES, PRIMARY_CASE_STUDY_BY_WORK_SLUG } from '@/data/case-studies'
 import { trackContactClick, trackCvDownload, trackProjectView } from '@/lib/analytics'
 
 const featuredWork = work.items.filter((item) => item.featured).slice(0, 3)
@@ -141,6 +141,34 @@ const Header = () => {
               </Link>
             )
           })}
+        </div>
+
+        {/* Compact index linking all 8 case studies directly from the homepage */}
+        <div className="mt-6 pt-5 border-b border-hairline dark:border-[#262624] pb-6">
+          <h3 className="text-xs uppercase tracking-wider text-stoneMuted dark:text-[#A8A29E] font-medium mb-3">
+            Case Studies
+          </h3>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-2.5 text-sm">
+            {CASE_STUDIES.map((study) => (
+              <li key={study.slug}>
+                <Link
+                  href={`/projects/${study.slug}`}
+                  onClick={() =>
+                    trackProjectView({
+                      projectName: study.title,
+                      projectCategory: study.category,
+                      engagementType: 'homepage_case_study',
+                      sourcePage: '/',
+                    })
+                  }
+                  className="inline-flex items-center gap-1.5 text-ink dark:text-[#F3F2EE] hover:text-slateAccent dark:hover:text-[#6C8EBA] transition-colors py-0.5"
+                >
+                  <span className="w-1 h-1 rounded-full bg-slateAccent/70 dark:bg-[#6C8EBA]/70 shrink-0" aria-hidden="true" />
+                  <span className="truncate">{study.title}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4 text-sm text-stoneMuted dark:text-[#A8A29E]">

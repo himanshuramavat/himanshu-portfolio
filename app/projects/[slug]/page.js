@@ -155,6 +155,46 @@ export default async function ProjectCaseStudyPage({ params }) {
           </ul>
         </section>
 
+        {study.technicalSpecs?.length > 0 && (
+          <section
+            aria-labelledby="specs-heading"
+            className="pt-6 border-t border-hairline dark:border-[#262624]"
+          >
+            <h2 id="specs-heading" className="font-serif text-2xl sm:text-3xl text-ink dark:text-[#F3F2EE]">
+              Technical Specifications
+            </h2>
+            <dl className="mt-4 grid sm:grid-cols-2 gap-4">
+              {study.technicalSpecs.map((spec) => (
+                <div
+                  key={spec.label}
+                  className="p-4 rounded-xl border border-hairline dark:border-[#262624] bg-white/60 dark:bg-darkHover"
+                >
+                  <dt className="text-[11px] uppercase tracking-wider text-stoneMuted dark:text-[#A8A29E] font-medium">
+                    {spec.label}
+                  </dt>
+                  <dd className="mt-1.5 text-sm text-ink dark:text-[#F3F2EE] leading-relaxed">
+                    {spec.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
+
+        {study.codeSnippet && (
+          <section
+            aria-labelledby="usage-heading"
+            className="pt-6 border-t border-hairline dark:border-[#262624]"
+          >
+            <h2 id="usage-heading" className="font-serif text-2xl sm:text-3xl text-ink dark:text-[#F3F2EE]">
+              {study.codeSnippet.label}
+            </h2>
+            <pre className="mt-3 p-4 rounded-xl border border-hairline dark:border-[#262624] bg-[#141413] text-[#F3F2EE] text-xs sm:text-sm overflow-x-auto leading-relaxed">
+              <code>{study.codeSnippet.code}</code>
+            </pre>
+          </section>
+        )}
+
         <section
           aria-labelledby="contribution-heading"
           className="grid sm:grid-cols-2 gap-6 pt-6 border-t border-hairline dark:border-[#262624]"

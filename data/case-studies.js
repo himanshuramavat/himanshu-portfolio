@@ -182,29 +182,47 @@ export const CASE_STUDIES = [
     metaDescription:
       "T3 DataTable is an open-source TYPO3 extension by Himanshu Ramavat providing reusable server-side AJAX data grids with search, sorting, and pagination.",
     category: "Open-Source TYPO3 Extension",
-    tags: ["TYPO3", "PHP", "JavaScript", "AJAX", "Fluid"],
+    tags: ["TYPO3", "PHP", "JavaScript", "AJAX", "Fluid", "Doctrine DBAL"],
     role: "Author & Maintainer",
     summary:
-      "A reusable server-side data grid extension for TYPO3 backend modules with search, sorting, pagination, and clean AJAX endpoints—published on Packagist, TER, and official TYPO3 docs.",
+      "A reusable server-side data grid extension for TYPO3 backend modules with search, sorting, pagination, and a shared AJAX endpoint—built on the DataTables server-side protocol and Doctrine DBAL, published on Packagist, TER, and docs.typo3.org.",
     overview: [
-      "Custom TYPO3 backend modules repeatedly need fast, searchable, paginated tables for logs, records, and administrative data.",
-      "T3 DataTable packages server-side pagination, sorting, search, and AJAX endpoints into a reusable TYPO3 extension with official TYPO3 documentation."
+      "Custom TYPO3 backend modules repeatedly need fast, searchable, paginated tables for logs, records, and administrative data. T3 DataTable brings server-side data grids to custom modules without writing custom AJAX routes, SQL boilerplate, or inline JavaScript.",
+      "It complements TYPO3's core Web → List module (DatabaseRecordList) rather than replacing TCA record lists on a page, and includes a working demo over the pages table under Web → T3 DataTable (TYPO3 13) or Content → T3 DataTable (TYPO3 14)."
     ],
     problemStatement:
-      "Rendering large backend record sets in Fluid templates without server-side pagination and sorting slows down backend modules and forces repetitive boilerplate in every extension.",
+      "Rendering large backend record sets in Fluid templates without server-side pagination and sorting slows down backend modules, leaks repetitive query logic into every extension, and often encourages unsafe dynamic column sorting.",
     technicalChallenge:
-      "Providing clean TYPO3 backend AJAX endpoints and reusable configuration so multiple TYPO3 extensions can adopt consistent server-side tables cleanly.",
+      "Providing one reusable backend AJAX endpoint and clean ES-module integration that works across multiple TYPO3 13 and 14 extensions while enforcing strict column allowlisting and zero inline scripts.",
     architecture: [
-      "Server-side PHP query handling in TYPO3 for search filtering, sorting, and pagination.",
-      "Structured AJAX endpoints paired with a lightweight JavaScript frontend layer.",
-      "Documented via Sphinx/TYPO3 documentation and published as Composer package hrr/t3-datatable."
+      "DataTables server-side protocol handler backed by Doctrine DBAL queries for safe server-side search, sorting, and pagination over any database table.",
+      "Strict column allowlisting and request parsing before building ORDER BY or WHERE clauses.",
+      "Single shared backend AJAX endpoint (t3datatable_data) serving all registered grids via GridInterface and the t3datatable.grid service tag (or _instanceof auto-tagging).",
+      "TYPO3-native backend module shell using ModuleTemplate and card UI, paired with an ES module (@hrr/t3-datatable/datatable-backend.js) initialized via data-* attributes with no inline scripts.",
+      "Automated quality gates wired through composer ci (PHPUnit unit and functional suites, PHPStan, and PHP-CS-Fixer) alongside GitHub Actions CI, Crowdin localization, and Sphinx documentation."
     ],
+    technicalSpecs: [
+      { label: "Compatibility", value: "TYPO3 13.4 – 14.3, PHP 8.2 – 8.4 (v2.0.0)" },
+      { label: "Composer Package", value: "hrr/t3-datatable (GPL-2.0-or-later)" },
+      { label: "Data & Endpoint", value: "Doctrine DBAL + shared AJAX route (t3datatable_data)" },
+      { label: "Quality Tooling", value: "PHPUnit (unit & functional), PHPStan, PHP-CS-Fixer, GitHub Actions" }
+    ],
+    codeSnippet: {
+      label: "Quick Start (Composer & ES Module)",
+      code: `composer require hrr/t3-datatable
+
+// Load in your TYPO3 backend controller (zero inline scripts)
+$this->pageRenderer->loadJavaScriptModule(
+    '@hrr/t3-datatable/datatable-backend.js'
+);`
+    },
     contribution: [
-      "Created the extension, PHP backend grid handlers, AJAX endpoints, and JavaScript integration.",
-      "Authored official TYPO3 documentation and published releases to GitHub, Packagist, and TYPO3 TER."
+      "Co-authored the extension with Rohan Parmar, implementing PHP backend grid handlers, Doctrine DBAL query execution, the shared AJAX endpoint, and ES-module frontend integration.",
+      "Configured CI checks (PHPUnit, PHPStan, PHP-CS-Fixer), TYPO3 Sphinx documentation, and releases across GitHub, Packagist, and TYPO3 TER."
     ],
     outcomes: [
-      "Published on GitHub, Packagist (hrr/t3-datatable), TYPO3 TER (t3_datatable), and docs.typo3.org."
+      "Published v2.0.0 supporting TYPO3 13.4 and 14.3 on GitHub, Packagist (hrr/t3-datatable), TYPO3 TER (t3_datatable), and docs.typo3.org.",
+      "Community localization configured via Crowdin alongside automated GitHub Actions CI checks."
     ],
     links: {
       github: "https://github.com/himanshuramavat/t3_datatable",
@@ -225,27 +243,49 @@ export const CASE_STUDIES = [
     metaDescription:
       "A reusable PHP Docker image with Composer and CI tooling built by Himanshu Ramavat for consistent GitHub Actions and GitLab CI pipelines.",
     category: "DevOps & CI Tooling",
-    tags: ["Docker", "PHP", "Composer", "GitHub Actions", "GitLab CI"],
+    tags: ["Docker", "PHP", "Composer", "GitHub Actions", "GitLab CI", "Trivy"],
     role: "Creator & Maintainer",
     summary:
-      "A dedicated Docker image pre-configured with PHP, Composer, and CI utilities to standardize build, lint, and test pipelines across GitHub Actions and GitLab CI.",
+      "A production-ready, multi-stage Docker image pre-configured with PHP 8.1–8.5, Composer 2, database drivers, Redis, and CI tooling to standardize TYPO3, Laravel, and PHP pipelines across GitHub Actions and GitLab CI.",
     overview: [
-      "Setting up PHP extensions, Composer, and CI dependencies from scratch in every workflow run adds maintenance drift and slower pipeline setup across repositories.",
-      "php-ci packages a standardized PHP CI environment published to Docker Hub alongside dedicated documentation."
+      "Installing PHP extensions, Composer, and system libraries from scratch on every CI job introduces drift between environments and slows down pipeline setup across repositories.",
+      "php-ci packages a consistent, validated runtime published under matching tags on both GitHub Container Registry (ghcr.io/himanshuramavat/php-ci) and Docker Hub (himanshuramavat/php-ci), backed by a dedicated documentation site with framework recipes for TYPO3 and Laravel."
     ],
     problemStatement:
-      "Maintaining identical PHP versions, extensions, and Composer tooling separately across GitHub Actions and GitLab CI pipelines causes duplicated configuration and inconsistent build environments.",
+      "Maintaining identical PHP versions, compiled extensions, database drivers, and Composer versions separately across GitHub Actions, GitLab CI, and local setups creates duplicated YAML configuration and inconsistent test runs.",
     technicalChallenge:
-      "Keeping the container image reproducible, well-documented, and portable across both GitHub Actions and GitLab CI runners.",
+      "Keeping images lightweight and reproducible across multiple PHP minors while enforcing security scanning, fail-fast extension checks, and a clear split between rolling branch tags and immutable release pins.",
     architecture: [
-      "Dockerized PHP + Composer runtime preloaded with standard CI tooling.",
-      "Published as himanshuramavat/php-ci on Docker Hub with usage documentation hosted on GitHub Pages."
+      "Multi-stage Docker build: Stage 1 compiles PHP extensions using BuildKit cache mounts (--mount=type=cache); Stage 2 copies Composer from a pinned composer:2.10 image bumped deliberately via Dependabot.",
+      "Dual-registry publishing to GHCR and Docker Hub with rolling tags (8.4, 8.3, 8.2, 8.1, latest) and immutable release tags (<php>-v<x.y.z>) plus a dedicated 8.4-deploy variant adding rsync and openssh-client for deployment stages.",
+      "Fail-fast build validation scripts fail immediately if required PHP extensions, database drivers, Redis, or Composer are missing or fail runtime smoke tests.",
+      "Automated supply-chain hygiene with Hadolint Dockerfile linting, Trivy container image vulnerability scanning, GitHub CodeQL analysis, weekly rolling rebuilds, and Dependabot updates."
     ],
+    technicalSpecs: [
+      { label: "PHP Versions", value: "PHP 8.5, 8.4 (primary), 8.3, 8.2, and 8.1" },
+      { label: "Registries & License", value: "GHCR & Docker Hub (Apache 2.0)" },
+      { label: "PHP Extensions", value: "pdo_sqlite, pdo_mysql, mysqli, pdo_pgsql, pgsql, redis, gd, bcmath, sodium, mbstring, intl, zip, xml, ctype, json, tokenizer, fileinfo, opcache" },
+      { label: "Framework Use Cases", value: "TYPO3 Testing Framework (SQLite functional tests), Laravel (MySQL/PostgreSQL/Redis), and rsync/SSH deploy jobs (8.4-deploy)" }
+    ],
+    codeSnippet: {
+      label: "Quick Start (GitHub Actions / GitLab CI)",
+      code: `# Test, lint, and analyse jobs
+image: ghcr.io/himanshuramavat/php-ci:8.4
+
+# Deploy stages requiring rsync + OpenSSH client
+image: ghcr.io/himanshuramavat/php-ci:8.4-deploy
+
+# Run Composer locally
+docker run --rm -v "$PWD:/builds" -w /builds ghcr.io/himanshuramavat/php-ci:8.4 composer install`
+    },
     contribution: [
-      "Built the Dockerfile, automated image distribution to Docker Hub, and wrote pipeline documentation."
+      "Designed the multi-stage Dockerfile, image tagging strategy, deploy variant, and verification scripts.",
+      "Built GitHub Actions workflows for testing, publishing to GHCR and Docker Hub, Trivy scanning, CodeQL, and weekly rebuilds.",
+      "Authored the php-ci-docs site covering quick start, tag pinning, TYPO3/Laravel recipes, and GitHub Actions/GitLab CI templates."
     ],
     outcomes: [
-      "Published openly on GitHub, Docker Hub (himanshuramavat/php-ci), and GitHub Pages documentation."
+      "Published openly on GitHub (Apache 2.0), GHCR, Docker Hub (himanshuramavat/php-ci), and GitHub Pages documentation.",
+      "Supports TYPO3, Laravel, and general PHP CI workflows with verified smoke tests and immutable release tags."
     ],
     links: {
       github: "https://github.com/himanshuramavat/php-ci",
@@ -262,30 +302,38 @@ export const CASE_STUDIES = [
     metaDescription:
       "Experience across 20+ small-to-enterprise TYPO3 upgrade and migration deliveries plus upstream TYPO3 Core open-source contributions.",
     category: "TYPO3 Upgrades & Open Source",
-    tags: ["TYPO3", "PHP", "Fluid", "TypoScript", "Migrations"],
+    tags: ["TYPO3", "PHP", "Fluid", "TypoScript", "Migrations", "Open Source"],
     role: "TYPO3 Developer & Core Contributor",
     summary:
-      "Delivered 20+ TYPO3 version upgrade and migration projects ranging from small websites to large-scale platforms, alongside upstream contributions to TYPO3 Core.",
+      "Delivered 20+ TYPO3 version upgrade and migration projects ranging from small websites to large-scale platforms, alongside 12 merged upstream commits in the TYPO3 Core repository.",
     overview: [
-      "Long-lived TYPO3 installations accumulate custom extensions, TypoScript configurations, Fluid templates, and deprecated core APIs that must be modernized safely across major TYPO3 releases.",
-      "Across 4+ years at NITSAN, I have delivered over 20 upgrade and migration projects while contributing fixes upstream to TYPO3 Core."
+      "Long-lived TYPO3 installations accumulate custom extensions, TypoScript configurations, Fluid templates, and deprecated core APIs that must be modernized safely across major TYPO3 releases without disrupting editors or live traffic.",
+      "Across 4+ years at NITSAN, I have delivered over 20 upgrade and migration projects while actively reporting and fixing real-world issues upstream in TYPO3 Core."
     ],
     problemStatement:
-      "Major TYPO3 upgrades break legacy PHP signatures, TCA definitions, TypoScript syntax, and custom extension APIs—requiring disciplined auditing and migration so production sites stay stable.",
+      "Major TYPO3 upgrades break legacy PHP signatures, TCA definitions, TypoScript syntax, FlexForm handling, and custom extension APIs—requiring disciplined auditing and incremental refactoring so production sites stay stable.",
     technicalChallenge:
-      "Upgrading custom extensions, Fluid templates, and backend integrations safely across platforms ranging from compact business sites to complex multi-extension installations.",
+      "Upgrading custom extensions, Fluid templates, backend integrations, and PHP runtimes safely across platforms ranging from compact business sites to complex multi-extension installations, and isolating bugs belonging in TYPO3 Core rather than patching around them locally.",
     architecture: [
-      "Systematic audit of custom PHP extensions, TCA configurations, Fluid templates, and TypoScript.",
+      "Systematic audit of custom PHP extensions, TCA configurations, FlexForms, Fluid templates, and TypoScript prior to each major version jump.",
       "Incremental refactoring to current TYPO3 Core APIs, Symfony DI patterns, and supported PHP runtimes.",
-      "Upstream collaboration and patch submission to TYPO3 Core."
+      "Upstream bug isolation, patch authoring, and automated test updates submitted directly to TYPO3 Core."
+    ],
+    technicalSpecs: [
+      { label: "Upgrade Deliveries", value: "20+ TYPO3 upgrades and migrations (small websites to large-scale platforms)" },
+      { label: "Merged Core Commits", value: "12 commits merged in TYPO3/typo3 (March 2025 – December 2026)" },
+      { label: "Core Fix Areas", value: "Backend User Settings (MFA, avatar upload, UC titleLen), FlexForm sections, versionOL(), language menu processing, JS module resolution" },
+      { label: "Tooling & Tests", value: "Fluid templates, TypoScript, TCA, Symfony DI, PHPUnit, Grunt CI checks" }
     ],
     contribution: [
       "Executed 20+ TYPO3 upgrade and migration projects from small websites to large-scale platforms.",
-      "Submitted accepted commits upstream to TYPO3 Core."
+      "Fixed User Settings & backend bugs upstream: MFA deactivation, partitioned avatar uploads, missing titleLen guard, and malformed delete action button markup.",
+      "Fixed core data, FlexForm, and validation issues: expanding FlexForm sections in dotted sheets, purging _TRANSLATION_SOURCE in versionOL(), sorting subpages by creation date, and guarding undefined array keys in language menu processing.",
+      "Resolved developer tooling & test issues: throwing explicit exceptions for unresolved JS modules, fixing changelog titles with namespace backslashes, updating checkGruntClean, and correcting locale handling in ConstraintDecoratingValidatorTest."
     ],
     outcomes: [
       "20+ TYPO3 upgrade and migration deliveries completed.",
-      "Recognized upstream contributor in the TYPO3 Core repository."
+      "12 accepted upstream commits authored by HimanshuRamavat07 in TYPO3/typo3."
     ],
     links: {
       github: "https://github.com/TYPO3/typo3/commits?author=HimanshuRamavat07",
