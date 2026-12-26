@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
@@ -109,6 +110,29 @@ export default async function ProjectCaseStudyPage({ params }) {
           ))}
         </div>
       </header>
+
+      {/* Optional Homepage / Product Screenshot */}
+      {study.image && (
+        <figure className="mt-8">
+          <div className="rounded-xl overflow-hidden border border-hairline dark:border-[#262624] bg-lightHover dark:bg-darkHover">
+            <Image
+              src={study.image.src}
+              alt={study.image.alt}
+              width={study.image.width}
+              height={study.image.height}
+              sizes="(max-width: 896px) 100vw, 848px"
+              preload
+              fetchPriority="high"
+              className="w-full h-auto block"
+            />
+          </div>
+          {study.image.caption && (
+            <figcaption className="mt-2.5 text-xs text-stoneMuted dark:text-[#A8A29E] text-center">
+              {study.image.caption}
+            </figcaption>
+          )}
+        </figure>
+      )}
 
       {/* Case Study Sections */}
       <div className="mt-10 space-y-10 text-base text-stoneMuted dark:text-[#D6D3CD] leading-relaxed">

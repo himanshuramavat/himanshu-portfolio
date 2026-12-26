@@ -292,6 +292,13 @@ docker run --rm -v "$PWD:/builds" -w /builds ghcr.io/himanshuramavat/php-ci:8.4 
       live: "https://himanshuramavat.github.io/php-ci-docs/",
       docker: "https://hub.docker.com/r/himanshuramavat/php-ci"
     },
+    image: {
+      src: "/projects/php-ci-docs-homepage.webp",
+      alt: "php-ci documentation homepage showing Docker pull and test runner commands for PHP CI pipelines",
+      caption: "php-ci documentation site (himanshuramavat.github.io/php-ci-docs)",
+      width: 1600,
+      height: 1000
+    },
     relatedSlugs: ["t3-datatable", "typo3-migrations-upgrades", "typo3-ai-foundation"]
   },
   {
@@ -384,6 +391,13 @@ docker run --rm -v "$PWD:/builds" -w /builds ghcr.io/himanshuramavat/php-ci:8.4 
     links: {
       github: "https://github.com/HimanshuRamavat07/HimanshuRamavat07",
       live: "https://aidaily.is-a.bot/"
+    },
+    image: {
+      src: "/projects/ai-daily-intelligence-homepage.webp",
+      alt: "AI Daily Intelligence homepage featuring the lead daily AI briefing and editor's picks",
+      caption: "AI Daily Intelligence live homepage (aidaily.is-a.bot)",
+      width: 1837,
+      height: 862
     },
     relatedSlugs: ["php-ci-docker-image", "typo3-ai-foundation", "typo3-mcp-server"]
   }

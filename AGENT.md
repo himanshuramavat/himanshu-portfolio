@@ -14,11 +14,11 @@
 ## 2. Main Application Entry Points
 - **Root Layout:** `app/layout.js` — Configures `Instrument_Serif` + `Plus_Jakarta_Sans`, global CSS (`app/globals.css`), SEO metadata, OpenGraph/Twitter preview (`/og.jpg`), JSON-LD structured data for Himanshu Ramavat, `NextTopLoader`, `GoogleAnalytics`, and wraps all routes in `components/SiteShell.jsx` (`ThemeContext`, `Navbar`, `Footer`).
 - **Route Pages (`app/`):**
-  - `/` — `app/page.js` (`IntroAnimation` + `Header` asymmetric split hero & Selected Work preview)
+  - `/` — `app/page.js` (`IntroAnimation` + `Header` asymmetric split hero, Selected Work preview, and compact index linking all 8 case studies)
   - `/about` — `app/about/page.js` (`About` + `Skills` technical summary)
   - `/experience` — `app/experience/page.js` (`Experience` + `Awards` + `Testimonials` marquee)
   - `/projects` — `app/projects/page.js` (`Work` 2-column grid with underline category tabs + case study index)
-  - `/projects/[slug]` — `app/projects/[slug]/page.js` (8 static engineering case studies driven by `data/case-studies.js`)
+  - `/projects/[slug]` — `app/projects/[slug]/page.js` (8 static engineering case studies driven by `data/case-studies.js`, with optional `technicalSpecs` and `codeSnippet` sections)
   - `/contact` — `app/contact/page.js` (`Contact` with inquiry-type selector & direct links)
   - `/404` — `app/404/page.js` (`components/NotFoundView.jsx`, `noindex, nofollow`, canonical `/404`)
 - **Special App Router Files:** `app/not-found.js` (`NotFoundView` returning direct HTTP 404), `app/404/page.js` (`noindex, nofollow`, canonical `/404`), `app/error.js`, `app/global-error.js`, `app/robots.js`, `app/sitemap.js`, `app/icon.png`, `app/apple-icon.png`, `app/favicon.ico`.
@@ -48,7 +48,9 @@
 
 ## 5. Verification Status
 - **ESLint (`npm run lint`):** Passed with **0 errors** (2 pre-existing `import/no-anonymous-default-export` warnings in `eslint.config.mjs` and `tailwind.config.mjs`).
-- **Production Build (`npm run build`, Node `v22.23.2`):** Passed cleanly, generating all 12 static routes (`/`, `/about`, `/experience`, `/projects`, `/contact`, `/_not-found`, `/robots.txt`, `/sitemap.xml`, icons).
+- **Production Build (`npm run build`, Node `v22.23.2`):** Passed cleanly, generating `22/22` static pages (13 indexable sitemap routes: `/`, `/about`, `/experience`, `/projects`, `/contact`, and all 8 `/projects/[slug]` case studies, plus `/404`, `/_not-found`, `/robots.txt`, `/sitemap.xml`, and icons).
+- **CI Workflow (`9e57927`):** GitHub Actions run `51967552389` (`CI Build & Lint`) passed on Node `22`.
+- **Homepage & Case Study Crawlability (`9e57927`, live verified without JS):** `https://himanshuramavat.in/` returns `HTTP 200` with all `8 / 8` direct `<a href="/projects/...">` links in raw HTML (with GA4 `project_view` tracking via `engagementType: 'homepage_case_study'`). All 8 case studies return `HTTP 200`, matching self-referencing canonicals, `index, follow`, and valid JSON-LD. Enriched case studies: `/projects/php-ci-docker-image` (`510` words), `/projects/t3-datatable` (`486` words), and `/projects/typo3-migrations-upgrades` (`451` words).
 - **Lighthouse & Performance (Chrome DevTools, local production build):** Scored **100** across Accessibility, Best Practices, SEO, and Agentic Browsing on `/`, `/about`, `/experience`, `/projects`, and `/contact`, with `/` LCP at `1,732 ms` (`CLS: 0.03`) and 0 console errors/warnings.
 - **Live Production Verification (`https://himanshuramavat.in` on Netlify):** Verified HTTP `200` across `/`, `/about`, `/experience`, `/projects`, `/contact`, `/robots.txt`, `/sitemap.xml`, `/og.jpg`, and `/Himanshu-Ramavat-CV.pdf`, with **100/100/100/100** Lighthouse scores on `/` (52/52 passed) and `/contact` (33/33 passed) and 0 console errors/warnings.
 - **Live GA4 Event Verification (`https://himanshuramavat.in`):** Verified `cv_download`, `github_click` (`profile` & `repository`), `linkedin_click`, `contact_click` (`navigation`), and `project_view` (`featured_card` & `project_link`) firing once per click into `window.dataLayer` and delivering HTTP `204` hits to `google-analytics.com/g/collect` (`G-BVNRZ6CTXR` via `GTM-NKD6ZXJD`) with 0 console errors/warnings. *(Email `mailto:`, phone `tel:`, and contact form `response.ok` triggers verified by code inspection.)*
