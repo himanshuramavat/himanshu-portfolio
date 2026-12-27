@@ -1,18 +1,69 @@
 'use client'
-import React, { useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
+import Script from 'next/script'
 import { motion } from 'motion/react'
 import { FiArrowRight } from 'react-icons/fi'
 import site from '@/data/site.json'
+import { INQUIRY_TYPES } from '@/lib/contact-constants'
 import { trackContactClick, trackGithubClick, trackLinkedinClick } from '@/lib/analytics'
 
 const LINKEDIN_URL = process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN || 'https://www.linkedin.com/in/himanshu-ramavat'
 const GITHUB_URL = process.env.NEXT_PUBLIC_SOCIAL_GITHUB || 'https://github.com/himanshuramavat'
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || ''
 
 const Contact = () => {
   const [result, setResult] = useState('')
   const [sending, setSending] = useState(false)
   const [cooldown, setCooldown] = useState(false)
+  const [turnstileReady, setTurnstileReady] = useState(false)
+  const [turnstileToken, setTurnstileToken] = useState('')
+  const [turnstileError, setTurnstileError] = useState('')
+
+  const formLoadedAtRef = useRef(0)
+  const turnstileContainerRef = useRef(null)
+  const turnstileWidgetIdRef = useRef(null)
+
+  useEffect(() => {
+    formLoadedAtRef.current = Date.now()
+  }, [])
+
+  const resetTurnstile = useCallback(() => {
+    setTurnstileToken('')
+    if (typeof window !== 'undefined' && window.turnstile && turnstileWidgetIdRef.current !== null) {
+      window.turnstile.reset(turnstileWidgetIdRef.current)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!TURNSTILE_SITE_KEY || !turnstileReady || !turnstileContainerRef.current) return
+    if (typeof window === 'undefined' || !window.turnstile) return
+    if (turnstileWidgetIdRef.current !== null) return
+
+    const isDark = document.documentElement.classList.contains('dark')
+    turnstileWidgetIdRef.current = window.turnstile.render(turnstileContainerRef.current, {
+      sitekey: TURNSTILE_SITE_KEY,
+      theme: isDark ? 'dark' : 'light',
+      callback: (token) => {
+        setTurnstileToken(token)
+        setTurnstileError('')
+      },
+      'expired-callback': () => {
+        setTurnstileToken('')
+      },
+      'error-callback': () => {
+        setTurnstileToken('')
+        setTurnstileError(`Verification failed to load. You can email me directly at ${site.contact.email}.`)
+      },
+    })
+
+    return () => {
+      if (typeof window !== 'undefined' && window.turnstile && turnstileWidgetIdRef.current !== null) {
+        window.turnstile.remove(turnstileWidgetIdRef.current)
+        turnstileWidgetIdRef.current = null
+      }
+    }
+  }, [turnstileReady])
 
   const onSubmit = async (event) => {
     event.preventDefault()
@@ -21,6 +72,11 @@ const Contact = () => {
     const form = event.target
     const formData = new FormData(form)
     if (formData.get('botcheck')) return
+
+    if (TURNSTILE_SITE_KEY && !turnstileToken) {
+      setResult('Please complete the security verification first.')
+      return
+    }
 
     setSending(true)
     setResult('Sending....')
@@ -31,6 +87,8 @@ const Contact = () => {
       inquiry_type: String(formData.get('inquiry_type') || ''),
       message: String(formData.get('message') || ''),
       botcheck: String(formData.get('botcheck') || ''),
+      form_loaded_at: formLoadedAtRef.current,
+      turnstile_token: turnstileToken,
     }
 
     try {
@@ -48,6 +106,7 @@ const Contact = () => {
         trackContactClick({ contactType: 'form', sourcePage: '/contact' })
         setResult('Thanks! Your message has been sent.')
         form.reset()
+        formLoadedAtRef.current = Date.now()
         setCooldown(true)
         setTimeout(() => setCooldown(false), 30000)
       } else {
@@ -61,11 +120,25 @@ const Contact = () => {
       setResult(`Something went wrong. You can email me directly at ${site.contact.email}.`)
     } finally {
       setSending(false)
+      if (TURNSTILE_SITE_KEY) resetTurnstile()
     }
   }
 
+  const submitDisabled = sending || cooldown || (Boolean(TURNSTILE_SITE_KEY) && !turnstileToken)
+
   return (
     <section id="contact" className="w-full max-w-5xl mx-auto px-6 py-10 sm:py-14 scroll-mt-20">
+      {TURNSTILE_SITE_KEY && (
+        <Script
+          src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+          strategy="afterInteractive"
+          onReady={() => setTurnstileReady(true)}
+          onError={() =>
+            setTurnstileError(`Security check failed to load. You can email me directly at ${site.contact.email}.`)
+          }
+        />
+      )}
+
       <motion.div
         initial={{ y: 10, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
@@ -189,6 +262,7 @@ const Contact = () => {
                   type="text"
                   placeholder="Your name"
                   required
+                  maxLength={120}
                   name="name"
                   className="w-full p-3 text-sm outline-none border border-hairline dark:border-[#262624] rounded-lg bg-paper dark:bg-darkTheme text-ink dark:text-[#F3F2EE] placeholder:text-stoneMuted/70 focus:border-slateAccent dark:focus:border-[#6C8EBA] transition-colors"
                 />
@@ -203,6 +277,7 @@ const Contact = () => {
                   type="email"
                   placeholder="you@company.com"
                   required
+                  maxLength={160}
                   name="email"
                   className="w-full p-3 text-sm outline-none border border-hairline dark:border-[#262624] rounded-lg bg-paper dark:bg-darkTheme text-ink dark:text-[#F3F2EE] placeholder:text-stoneMuted/70 focus:border-slateAccent dark:focus:border-[#6C8EBA] transition-colors"
                 />
@@ -216,16 +291,14 @@ const Contact = () => {
               <select
                 id="contact-inquiry-type"
                 name="inquiry_type"
-                defaultValue="Full-time Backend Role (PHP / Laravel / TYPO3)"
+                defaultValue={INQUIRY_TYPES[0]}
                 className="w-full p-3 text-sm outline-none border border-hairline dark:border-[#262624] rounded-lg bg-paper dark:bg-darkTheme text-ink dark:text-[#F3F2EE] focus:border-slateAccent dark:focus:border-[#6C8EBA] transition-colors"
               >
-                <option value="Full-time Backend Role (PHP / Laravel / TYPO3)">
-                  Full-time Backend Role (PHP / Laravel / TYPO3)
-                </option>
-                <option value="Technical Project / TYPO3 & AI Consulting">
-                  Technical Project / TYPO3 &amp; AI Consulting
-                </option>
-                <option value="General Inquiry">General Inquiry</option>
+                {INQUIRY_TYPES.map((type) => (
+                  <option key={type} value={type}>
+                    {type}
+                  </option>
+                ))}
               </select>
             </div>
 
@@ -238,15 +311,28 @@ const Contact = () => {
                 rows="5"
                 placeholder="Share role details or project scope (Laravel, TYPO3, Symfony AI, or MCP)..."
                 required
+                minLength={10}
+                maxLength={5000}
                 name="message"
                 className="w-full p-3 text-sm outline-none border border-hairline dark:border-[#262624] rounded-lg bg-paper dark:bg-darkTheme text-ink dark:text-[#F3F2EE] placeholder:text-stoneMuted/70 focus:border-slateAccent dark:focus:border-[#6C8EBA] transition-colors resize-y"
               ></textarea>
             </div>
+
+            {TURNSTILE_SITE_KEY && (
+              <div>
+                <div ref={turnstileContainerRef} className="min-h-[65px]" />
+                {turnstileError && (
+                  <p role="alert" className="mt-1.5 text-xs text-red-700 dark:text-red-400">
+                    {turnstileError}
+                  </p>
+                )}
+              </div>
+            )}
           </div>
 
           <button
             type="submit"
-            disabled={sending || cooldown}
+            disabled={submitDisabled}
             className="py-2.5 px-6 w-max flex items-center justify-center gap-2 text-sm font-medium bg-ink text-paper rounded-lg hover:bg-ink/90 dark:bg-[#F3F2EE] dark:text-darkTheme dark:hover:bg-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {sending ? 'Sending...' : cooldown ? 'Sent ✓' : 'Send message'} <FiArrowRight className="w-4 h-4" />

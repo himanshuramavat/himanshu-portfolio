@@ -1,8 +1,29 @@
 import { NextResponse } from "next/server";
 import site from "@/data/site.json";
+import { INQUIRY_TYPES } from "@/lib/contact-constants";
 
 const RESEND_API_URL = "https://api.resend.com/emails";
+const TURNSTILE_VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const ALLOWED_INQUIRY_TYPES = new Set(INQUIRY_TYPES);
+const BLOCKED_EMAIL_DOMAINS = new Set([
+  "example.com",
+  "example.org",
+  "example.net",
+  "test.com",
+  "invalid",
+  "localhost",
+]);
+
+const MAX_PAYLOAD_BYTES = 16 * 1024;
+const MIN_FILL_TIME_MS = 2500;
+const MAX_FILL_TIME_MS = 24 * 60 * 60 * 1000;
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+const RATE_LIMIT_MAX_REQUESTS = 3;
+const RATE_LIMIT_MAX_KEYS = 5000;
+
+// Best-effort in-memory sliding window per warm serverless instance.
+const rateLimitStore = new Map();
 
 const cleanHeader = (value = "") => String(value).replace(/[\r\n]+/g, " ").trim();
 
@@ -13,6 +34,121 @@ const escapeHtml = (value = "") =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
+
+const getAllowedHosts = () => {
+  const hosts = new Set();
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://himanshuramavat.in";
+  try {
+    const parsed = new URL(siteUrl);
+    hosts.add(parsed.hostname.toLowerCase());
+    if (!parsed.hostname.startsWith("www.")) {
+      hosts.add(`www.${parsed.hostname.toLowerCase()}`);
+    }
+  } catch {
+    hosts.add("himanshuramavat.in");
+    hosts.add("www.himanshuramavat.in");
+  }
+
+  if (process.env.NODE_ENV !== "production") {
+    hosts.add("localhost");
+    hosts.add("127.0.0.1");
+  }
+  return hosts;
+};
+
+const isAllowedOrigin = (request) => {
+  const allowedHosts = getAllowedHosts();
+  const origin = request.headers.get("origin");
+  const referer = request.headers.get("referer");
+  const candidate = origin || referer;
+  if (!candidate) return false;
+
+  try {
+    const hostname = new URL(candidate).hostname.toLowerCase();
+    return allowedHosts.has(hostname);
+  } catch {
+    return false;
+  }
+};
+
+const getClientIp = (request) => {
+  const nfIp = request.headers.get("x-nf-client-connection-ip");
+  if (nfIp) return nfIp.trim();
+  const forwarded = request.headers.get("x-forwarded-for");
+  if (forwarded) return forwarded.split(",")[0].trim();
+  const realIp = request.headers.get("x-real-ip");
+  if (realIp) return realIp.trim();
+  return "unknown";
+};
+
+const isRateLimited = (ip) => {
+  const now = Date.now();
+  const windowStart = now - RATE_LIMIT_WINDOW_MS;
+
+  if (rateLimitStore.size > RATE_LIMIT_MAX_KEYS) {
+    for (const [key, timestamps] of rateLimitStore.entries()) {
+      const recent = timestamps.filter((t) => t > windowStart);
+      if (recent.length === 0) rateLimitStore.delete(key);
+      else rateLimitStore.set(key, recent);
+    }
+    // Hard cap guard if many unique IPs hit in one window.
+    if (rateLimitStore.size > RATE_LIMIT_MAX_KEYS) {
+      rateLimitStore.clear();
+    }
+  }
+
+  const timestamps = (rateLimitStore.get(ip) || []).filter((t) => t > windowStart);
+  if (timestamps.length >= RATE_LIMIT_MAX_REQUESTS) {
+    rateLimitStore.set(ip, timestamps);
+    return true;
+  }
+  timestamps.push(now);
+  rateLimitStore.set(ip, timestamps);
+  return false;
+};
+
+const isBlockedEmailDomain = (email) => {
+  const domain = email.split("@")[1]?.toLowerCase();
+  if (!domain) return true;
+  for (const blocked of BLOCKED_EMAIL_DOMAINS) {
+    if (domain === blocked || domain.endsWith(`.${blocked}`)) {
+      return true;
+    }
+  }
+  return false;
+};
+
+const verifyTurnstileToken = async ({ token, secret, ip }) => {
+  const body = new URLSearchParams({
+    secret,
+    response: token,
+  });
+  if (ip && ip !== "unknown") {
+    body.set("remoteip", ip);
+  }
+
+  const response = await fetch(TURNSTILE_VERIFY_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: body.toString(),
+  });
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok || data?.success !== true) {
+    console.warn("Turnstile verification failed:", data?.["error-codes"] || response.status);
+    return false;
+  }
+
+  if (process.env.NODE_ENV === "production" && data?.hostname) {
+    const allowedHosts = getAllowedHosts();
+    if (!allowedHosts.has(String(data.hostname).toLowerCase())) {
+      console.warn("Turnstile hostname mismatch:", data.hostname);
+      return false;
+    }
+  }
+
+  return true;
+};
 
 const buildEmailHtml = ({ name, email, inquiryType, message, replySubject }) => {
   const safeName = escapeHtml(name);
@@ -67,7 +203,7 @@ const buildEmailHtml = ({ name, email, inquiryType, message, replySubject }) => 
             </tr>
             <tr>
               <td style="padding:24px 28px;">
-                <p style="margin:0 0 8px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:#57534E;">
+                <p style="margin:0 0 8px;font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#57534E;">
                   Message
                 </p>
                 <div style="margin:0;font-size:15px;line-height:1.65;color:#141413;">
@@ -99,21 +235,47 @@ const buildEmailHtml = ({ name, email, inquiryType, message, replySubject }) => 
 };
 
 export async function POST(request) {
+  // Layer 2: Same-origin check to reject blind cross-site / automated POSTs.
+  if (!isAllowedOrigin(request)) {
+    return NextResponse.json({ error: "Forbidden request origin." }, { status: 403 });
+  }
+
+  // Layer 1 (guard): Reject oversized payloads before parsing.
+  const contentLength = Number(request.headers.get("content-length") || 0);
+  if (contentLength > MAX_PAYLOAD_BYTES) {
+    return NextResponse.json({ error: "Payload too large." }, { status: 413 });
+  }
+
+  let rawText;
   let payload;
   try {
-    payload = await request.json();
+    rawText = await request.text();
+    if (rawText.length > MAX_PAYLOAD_BYTES) {
+      return NextResponse.json({ error: "Payload too large." }, { status: 413 });
+    }
+    payload = JSON.parse(rawText);
   } catch {
     return NextResponse.json({ error: "Invalid request payload." }, { status: 400 });
   }
 
-  // Silently accept honeypot submissions so bots do not retry.
+  // Layer 3: Honeypot & minimum form-fill timing check (silent drop so bots don't retry).
   if (payload?.botcheck) {
     return NextResponse.json({ ok: true });
   }
+  const formLoadedAt = Number(payload?.form_loaded_at);
+  const elapsedMs = Date.now() - formLoadedAt;
+  if (
+    !Number.isFinite(formLoadedAt) ||
+    elapsedMs < MIN_FILL_TIME_MS ||
+    elapsedMs > MAX_FILL_TIME_MS
+  ) {
+    return NextResponse.json({ ok: true });
+  }
 
+  // Layer 1: Strict field & inquiry_type allowlist validation.
   const name = cleanHeader(payload?.name);
   const email = cleanHeader(payload?.email);
-  const inquiryType = cleanHeader(payload?.inquiry_type || "General Inquiry").slice(0, 100);
+  const inquiryType = cleanHeader(payload?.inquiry_type);
   const message = String(payload?.message || "").trim();
 
   if (!name || name.length > 120) {
@@ -122,8 +284,64 @@ export async function POST(request) {
   if (!email || email.length > 160 || !EMAIL_RE.test(email)) {
     return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
   }
-  if (!message || message.length > 5000) {
-    return NextResponse.json({ error: "Please enter a message (max 5000 characters)." }, { status: 400 });
+  // Layer 5: Reject reserved/placeholder test domains (e.g., testing@example.com).
+  if (isBlockedEmailDomain(email)) {
+    return NextResponse.json(
+      { error: "Please use a real email address." },
+      { status: 400 }
+    );
+  }
+  if (!ALLOWED_INQUIRY_TYPES.has(inquiryType)) {
+    return NextResponse.json({ error: "Please select a valid inquiry type." }, { status: 400 });
+  }
+  if (message.length < 10 || message.length > 5000) {
+    return NextResponse.json(
+      { error: "Please enter a message (10–5000 characters)." },
+      { status: 400 }
+    );
+  }
+
+  // Layer 4: Best-effort per-IP sliding-window burst rate limiting.
+  const ip = getClientIp(request);
+  if (isRateLimited(ip)) {
+    return NextResponse.json(
+      { error: "Too many messages sent. Please wait a few minutes before trying again." },
+      { status: 429, headers: { "Retry-After": "600" } }
+    );
+  }
+
+  // Layer 6: Cloudflare Turnstile server-side verification.
+  const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
+  if (turnstileSecret) {
+    const turnstileToken = String(payload?.turnstile_token || "").trim();
+    if (!turnstileToken) {
+      return NextResponse.json(
+        { error: "Please complete the security verification." },
+        { status: 400 }
+      );
+    }
+
+    try {
+      const verified = await verifyTurnstileToken({
+        token: turnstileToken,
+        secret: turnstileSecret,
+        ip,
+      });
+      if (!verified) {
+        return NextResponse.json(
+          { error: "Security verification failed. Please refresh and try again." },
+          { status: 403 }
+        );
+      }
+    } catch (err) {
+      console.error("Turnstile network error:", err?.message || err);
+      return NextResponse.json(
+        { error: "Security verification service unavailable. Please try again." },
+        { status: 502 }
+      );
+    }
+  } else if (process.env.NODE_ENV === "production") {
+    console.warn("Contact API warning: TURNSTILE_SECRET_KEY is not configured.");
   }
 
   const apiKey = process.env.RESEND_API_KEY;
