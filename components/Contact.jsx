@@ -1,5 +1,5 @@
 'use client'
-import React, { useCallback, useEffect, useRef, useState } from 'react'
+import React, { useCallback, useContext, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import Script from 'next/script'
 import { motion } from 'motion/react'
@@ -7,12 +7,14 @@ import { FiArrowRight } from 'react-icons/fi'
 import site from '@/data/site.json'
 import { INQUIRY_TYPES } from '@/lib/contact-constants'
 import { trackContactClick, trackGithubClick, trackLinkedinClick } from '@/lib/analytics'
+import { ThemeContext } from './theme-context'
 
 const LINKEDIN_URL = process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN || 'https://www.linkedin.com/in/himanshu-ramavat'
 const GITHUB_URL = process.env.NEXT_PUBLIC_SOCIAL_GITHUB || 'https://github.com/himanshuramavat'
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || ''
 
 const Contact = () => {
+  const { isDarkMode } = useContext(ThemeContext)
   const [result, setResult] = useState('')
   const [sending, setSending] = useState(false)
   const [cooldown, setCooldown] = useState(false)
@@ -38,12 +40,15 @@ const Contact = () => {
   useEffect(() => {
     if (!TURNSTILE_SITE_KEY || !turnstileReady || !turnstileContainerRef.current) return
     if (typeof window === 'undefined' || !window.turnstile) return
-    if (turnstileWidgetIdRef.current !== null) return
 
-    const isDark = document.documentElement.classList.contains('dark')
+    if (turnstileWidgetIdRef.current !== null) {
+      window.turnstile.remove(turnstileWidgetIdRef.current)
+      turnstileWidgetIdRef.current = null
+    }
+
     turnstileWidgetIdRef.current = window.turnstile.render(turnstileContainerRef.current, {
       sitekey: TURNSTILE_SITE_KEY,
-      theme: isDark ? 'dark' : 'light',
+      theme: isDarkMode ? 'dark' : 'light',
       callback: (token) => {
         setTurnstileToken(token)
         setTurnstileError('')
@@ -63,7 +68,7 @@ const Contact = () => {
         turnstileWidgetIdRef.current = null
       }
     }
-  }, [turnstileReady])
+  }, [turnstileReady, isDarkMode])
 
   const onSubmit = async (event) => {
     event.preventDefault()
