@@ -31,6 +31,16 @@ body {
   animation-play-state: paused;
 }
 
+/* Smooth synchronized crossfade applied only during user-initiated theme switches */
+html.theme-transitioning,
+html.theme-transitioning *:not([data-theme-icon]),
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+  transition-property: background-color, border-color, color, fill, stroke, box-shadow !important;
+  transition-duration: 280ms !important;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
 /* Accessibility: no auto-motion for users who ask for reduced motion.
    The column becomes a normal scrollable list instead. */
 @media (prefers-reduced-motion: reduce) {
@@ -39,5 +49,11 @@ body {
   }
   .marquee-col {
     overflow-y: auto;
+  }
+  html.theme-transitioning,
+  html.theme-transitioning *,
+  html.theme-transitioning *::before,
+  html.theme-transitioning *::after {
+    transition-duration: 0ms !important;
   }
 }

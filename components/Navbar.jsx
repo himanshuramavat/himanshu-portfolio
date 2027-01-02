@@ -11,7 +11,7 @@ import { trackContactClick } from '@/lib/analytics'
 const navLinks = site.nav
 
 const Navbar = () => {
-  const { isDarkMode, setIsDarkMode } = useTheme()
+  const { isDarkMode, toggleTheme } = useTheme()
   const pathname = usePathname()
   const [isScroll, setIsScroll] = useState(false)
   const sideMenuRef = useRef()
@@ -75,12 +75,31 @@ const Navbar = () => {
           <div className="flex items-center gap-2.5">
             <button
               type="button"
-              onClick={() => setIsDarkMode((prev) => !prev)}
+              onClick={toggleTheme}
               aria-label={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
               title={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
               className="w-9 h-9 rounded-full border border-hairline dark:border-[#262624] flex items-center justify-center text-stoneMuted dark:text-[#A8A29E] hover:border-ink dark:hover:border-[#F3F2EE] hover:text-ink dark:hover:text-[#F3F2EE] transition-colors"
             >
-              {isDarkMode ? <FiSun className="w-4 h-4" /> : <FiMoon className="w-4 h-4" />}
+              <span className="relative w-4 h-4 block">
+                <FiSun
+                  data-theme-icon
+                  aria-hidden="true"
+                  className={`w-4 h-4 absolute inset-0 transition-all duration-300 ease-out motion-reduce:transition-none ${
+                    isDarkMode
+                      ? 'opacity-100 rotate-0 scale-100'
+                      : 'opacity-0 -rotate-90 scale-75'
+                  }`}
+                />
+                <FiMoon
+                  data-theme-icon
+                  aria-hidden="true"
+                  className={`w-4 h-4 absolute inset-0 transition-all duration-300 ease-out motion-reduce:transition-none ${
+                    isDarkMode
+                      ? 'opacity-0 rotate-90 scale-75'
+                      : 'opacity-100 rotate-0 scale-100'
+                  }`}
+                />
+              </span>
             </button>
 
             <button
