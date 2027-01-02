@@ -7,12 +7,11 @@ import { motion } from 'motion/react'
 import { FiArrowRight, FiDownload } from 'react-icons/fi'
 import site from '@/data/site.json'
 import work from '@/data/work.json'
-import { CASE_STUDIES, PRIMARY_CASE_STUDY_BY_WORK_SLUG } from '@/data/case-studies'
 import { trackContactClick, trackCvDownload, trackProjectView } from '@/lib/analytics'
 
 const featuredWork = work.items.filter((item) => item.featured).slice(0, 3)
 
-const Header = () => {
+const Header = ({ caseStudies = [], primaryCaseStudyByWorkSlug = {} }) => {
   const { hero } = site
 
   return (
@@ -110,7 +109,7 @@ const Header = () => {
         <div className="divide-y divide-hairline dark:divide-[#262624] border-y border-hairline dark:border-[#262624]">
           {featuredWork.map((item) => {
             const targetHref =
-              PRIMARY_CASE_STUDY_BY_WORK_SLUG[item.slug] ||
+              primaryCaseStudyByWorkSlug[item.slug] ||
               `/projects?project=${encodeURIComponent(item.slug)}`
             return (
               <Link
@@ -149,7 +148,7 @@ const Header = () => {
             Case Studies
           </h3>
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-2.5 text-sm">
-            {CASE_STUDIES.map((study) => (
+            {caseStudies.map((study) => (
               <li key={study.slug}>
                 <Link
                   href={`/projects/${study.slug}`}

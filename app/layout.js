@@ -1,5 +1,5 @@
 import { Plus_Jakarta_Sans, Instrument_Serif } from "next/font/google";
-import { GoogleAnalytics } from "@next/third-parties/google";
+import Script from "next/script";
 import NextTopLoader from "nextjs-toploader";
 import "./globals.css";
 import SiteShell from "@/components/SiteShell";
@@ -81,7 +81,21 @@ export default function RootLayout({ children }) {
         <JsonLd data={jsonLd} />
         <NextTopLoader color="#3B5B84" height={2} showSpinner={false} />
         <SiteShell>{children}</SiteShell>
-        {gaId && <GoogleAnalytics gaId={gaId} />}
+        {gaId && (
+          <>
+            <Script id="_next-ga-init" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || [];
+function gtag(){window.dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${gaId}');`}
+            </Script>
+            <Script
+              id="_next-ga"
+              strategy="lazyOnload"
+              src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+            />
+          </>
+        )}
       </body>
     </html>
   );

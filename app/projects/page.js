@@ -22,6 +22,18 @@ export default function ProjectsPage() {
       `/projects#${item.slug}`,
   }));
 
+  const caseStudiesByWorkSlug = {};
+  for (const study of CASE_STUDIES) {
+    if (!study.workSlug) continue;
+    if (!caseStudiesByWorkSlug[study.workSlug]) {
+      caseStudiesByWorkSlug[study.workSlug] = [];
+    }
+    caseStudiesByWorkSlug[study.workSlug].push({
+      slug: study.slug,
+      title: study.title,
+    });
+  }
+
   return (
     <div className="pt-20 min-h-screen">
       <JsonLd
@@ -33,7 +45,10 @@ export default function ProjectsPage() {
           ]),
         ]}
       />
-      <Work caseStudies={CASE_STUDIES} />
+      <Work
+        caseStudiesByWorkSlug={caseStudiesByWorkSlug}
+        primaryCaseStudyByWorkSlug={PRIMARY_CASE_STUDY_BY_WORK_SLUG}
+      />
     </div>
   );
 }
