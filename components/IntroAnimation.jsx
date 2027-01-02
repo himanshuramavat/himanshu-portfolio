@@ -2,16 +2,35 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'motion/react'
 
-// Module-level flag: survives client-side navigation (so returning to "/" via
-// a <Link> does NOT replay the intro) but resets on every full page load.
+// Module-level flag + sessionStorage key: plays once per browser session
+// (survives both client-side navigation and full reloads within the tab).
 let hasPlayedThisLoad = false
+const SESSION_KEY = 'intro_played'
 
-const HOLD_MS = 700
-const FADE_MS = 300
+const HOLD_MS = 380
+const FADE_MS = 220
+
+const hasSeenIntro = () => {
+  if (hasPlayedThisLoad) return true
+  try {
+    return window.sessionStorage.getItem(SESSION_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+
+const markIntroSeen = () => {
+  hasPlayedThisLoad = true
+  try {
+    window.sessionStorage.setItem(SESSION_KEY, '1')
+  } catch {
+    // Ignore storage errors (e.g., restricted browsing contexts).
+  }
+}
 
 /**
  * Minimal first-load editorial welcome overlay ("Namaste.") with a smoothly
- * drawn slate-blue underline stroke. Plays once per full page load, honours
+ * drawn slate-blue underline stroke. Plays once per browser session, honours
  * prefers-reduced-motion, and skips immediately on click or key press.
  */
 const IntroAnimation = ({ children }) => {
@@ -19,12 +38,14 @@ const IntroAnimation = ({ children }) => {
 
   useEffect(() => {
     if (phase !== 'playing') return
-    hasPlayedThisLoad = true
 
+    const alreadySeen = hasSeenIntro()
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    markIntroSeen()
+
     const t = setTimeout(
-      () => setPhase(prefersReduced ? 'done' : 'fading'),
-      prefersReduced ? 0 : HOLD_MS
+      () => setPhase(alreadySeen || prefersReduced ? 'done' : 'fading'),
+      alreadySeen || prefersReduced ? 0 : HOLD_MS
     )
     return () => clearTimeout(t)
   }, [phase])
@@ -58,14 +79,14 @@ const IntroAnimation = ({ children }) => {
         onClick={skip}
         onKeyDown={skip}
         className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-paper dark:bg-darkTheme
-          transition-opacity duration-300 ease-out cursor-pointer
+          transition-opacity duration-200 ease-out cursor-pointer
           ${phase === 'fading' ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
       >
         <div className="flex flex-col items-center">
           <motion.span
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: 'easeOut' }}
+            transition={{ duration: 0.3, ease: 'easeOut' }}
             className="font-serif text-5xl sm:text-6xl leading-[1.15] sm:leading-[1.15] tracking-[-0.01em] text-ink dark:text-[#F3F2EE] select-none"
           >
             Namaste.
@@ -83,7 +104,7 @@ const IntroAnimation = ({ children }) => {
               strokeLinecap="round"
               initial={{ pathLength: 0, opacity: 0.4 }}
               animate={{ pathLength: 1, opacity: 1 }}
-              transition={{ duration: 0.7, delay: 0.25, ease: 'easeInOut' }}
+              transition={{ duration: 0.38, delay: 0.1, ease: 'easeInOut' }}
             />
           </svg>
         </div>
