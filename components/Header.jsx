@@ -147,9 +147,9 @@ const Header = ({ caseStudies = [], primaryCaseStudyByWorkSlug = {} }) => {
           <h3 className="text-xs uppercase tracking-wider text-stoneMuted dark:text-[#A8A29E] font-medium mb-3">
             Case Studies
           </h3>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-2.5 text-sm">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-3 text-sm">
             {caseStudies.map((study) => (
-              <li key={study.slug}>
+              <li key={study.slug} className="min-w-0">
                 <Link
                   href={`/projects/${study.slug}`}
                   onClick={() =>
@@ -160,10 +160,10 @@ const Header = ({ caseStudies = [], primaryCaseStudyByWorkSlug = {} }) => {
                       sourcePage: '/',
                     })
                   }
-                  className="inline-flex items-center gap-1.5 text-ink dark:text-[#F3F2EE] hover:text-slateAccent dark:hover:text-[#6C8EBA] transition-colors py-0.5"
+                  className="flex items-start gap-2 min-w-0 leading-snug text-ink dark:text-[#F3F2EE] hover:text-slateAccent dark:hover:text-[#6C8EBA] transition-colors py-0.5"
                 >
-                  <span className="w-1 h-1 rounded-full bg-slateAccent/70 dark:bg-[#6C8EBA]/70 shrink-0" aria-hidden="true" />
-                  <span className="truncate">{study.title}</span>
+                  <span className="w-1 h-1 rounded-full bg-slateAccent/70 dark:bg-[#6C8EBA]/70 shrink-0 mt-[0.55em]" aria-hidden="true" />
+                  <span className="min-w-0">{study.title}</span>
                 </Link>
               </li>
             ))}
